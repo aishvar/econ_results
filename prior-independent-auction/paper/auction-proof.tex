@@ -1,0 +1,1173 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{17476D}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={An optimal prior-independent auction for two regular bidders}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\REV}{\mathrm{REV}}
+\newcommand{\g}{\gamma}
+\newcommand{\dint}{\,\mathrm{d}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\sect}[1]{\par\medskip{\large\color{ink}\bfseries #1}\par\smallskip}
+\newcommand{\hd}[1]{{\small\color{ink}\textbf{TWO REGULAR BIDDERS}\hfill#1\par}\vspace{3pt}\hrule\vspace{9pt}}
+\pagestyle{plain}
+\begin{document}
+\hd{Research draft $\cdot$ revision 3 $\cdot$ 17 December 2026}
+{\LARGE\bfseries An optimal prior-independent auction for two regular bidders\par}
+\medskip
+{\large Inverse-price geometry for the prior-independent auction problem\par}
+\sect{1. Claims and scope}
+One item, two risk-neutral bidders, i.i.d.\ nonnegative values from an unknown regular distribution of finite positive mean. Write $\rho^*$ for the best worst-case revenue ratio against the distribution-aware optimum, over randomized DSIC, ex-post IR mechanisms. Universal truthfulness suffices for the constructions; the upper bound allows truthfulness in expectation. Assume measurability. The answer depends on the definition of regularity.
+
+\textbf{Actual quantile curve concave, as in [1].} The proposed optimal ratio is
+
+\[
+\boxed{\quad \rho^*=\rho_0
+   = 0.53213640314015068297138781439047845\ldots\quad}
+\]
+
+\textbf{Interpolating across support gaps instead: $\rho^*=0$.} If arbitrary discretely regular laws are admitted, two-point distributions already force zero. Page 38 proves this separately. Except on that page we use the first convention.
+
+\textbf{Proposed theorem.} The mixture defined exactly on page 4 earns the displayed fraction of optimum in the worst case. It is the conjectured mixture of Anunrojwong [1, Appendix H]. Run second price with probability $33.76453919\%$, and otherwise run the random-favorite mechanism below with discount $.913549712$ and markup $2.196982455$ (all rounded).
+
+\textbf{Upper bound.} Pages 4--6 certify the stationary point, the three-triangle adversary, and all threshold ranges. The log-scale argument of [2] removes any restriction to scale-free mechanisms.
+
+\textbf{Lower bound.} Pages 2--3 reduce general regular laws to a functional in inverse price. Pages 16--19 show a violating minimizer would have a cutoff and at most eight reciprocal knots. Pages 20--23 exclude the cases with zero or one knot. Pages 24--34 exclude all remaining shapes by controlling the effect of projecting the last band onto its reciprocal chord. The key dimensionless error vanishes near the conjectured worst case.
+
+\textbf{Reading guide.} Pages 7--15 retain earlier local and global bounds ($.5301$, $.5317$). Only the top-band and threshold projections of pages 7--8 and potential and series bounds of pages 10--11 are used later. References are on page 11. Pages 35--37 examine equality and stability; pages 39--44 analyze all optimal auctions and least-favorable priors. The complete result is a proof draft with executable numerical certificates, pending independent mathematical review.
+
+\sect{The mechanism}
+With probability $\alpha=1-2w$ run second price without a reserve, breaking ties uniformly. Otherwise pick a favorite uniformly. For favorite bid $x$ and other bid $y$, sell to the favorite for $\gamma y$ if $x\ge\gamma y$; else sell to the other for $rx$ if $y\ge rx$; otherwise withhold. Here $0<\gamma<1<r$ and $\gamma r>1$. Each realization offers critical prices, with no two positive winners possible. At $(0,0)$ the favorite gets the item free. The family is from [1].
+
+\newpage
+\hd{Normalizing the uncertainty}
+\sect{2. Conventions and normalization}
+Let $V(u)$ be decreasing inverse demand, $R(u)=uV(u)$ with $R(0)=0$, $Q(v)=\Pr[X\ge v]$, and $P(v)=vQ(v)$. We use [1]'s definition of regularity: $R$ itself is concave, not merely a concave envelope interpolating gaps in value support. Concavity makes $V$ continuous in the interior, and a constant interval of $V$ forces $V$ constant all the way to zero quantile. Thus the only possible atom is at the top value. Finite mean gives $R(0+)=0$.
+
+Choose the smallest maximizing quantile $q>0$ and rescale so $V(q)=1$, hence $Q(1)=q$. Regularity implies $P$ is nondecreasing below 1 and nonincreasing above it. For independent $X,Y$ put
+\[
+ K_1=\E\min(X,Y)=2\int_0^1 R(u)\,du,\quad K_t=2\E P(tY)\quad(t\ne1).
+\]
+The auction earns $\REV=\alpha K_1+w(K_\g+K_r)$. The benchmark is second price with monopoly reserve [1,4]:
+\[
+ \OPT=2\int_0^q R(u)\,du+2(1-q)q
+     = 2q-q^2+\int_1^\infty Q(v)^2\,dv .
+\]
+In particular the benchmark does not depend on the shape below price 1.
+\sect{3. Fix the entire upper tail; straighten everything below it}
+Take $q<1$. Replace $R$ on $[q,1]$ by $R_0(u)=q(1-u)/(1-q)$, leaving it unchanged for $u\le q$. This preserves concavity. Write $Q_0$ for the resulting tail; it equals $q/[q+(1-q)v]$ at $0\le v\le1$. Put
+\[
+ L=K_1-K_1^0=2\int_q^1 (R-R_0)\,du\ge0 .
+\]
+The following estimates show $\REV\ge\REV^0$ whenever $\alpha+w\g\ge2wrq/[1+(r-1)q]$.
+
+\textbf{Discounted offer.} Set $u'=u/[\g+(1-\g)u]$. The chord from $u$ to 1 gives $V(u')\ge\g V(u)$, so $P(\g V(u))\ge\g R(u)/[\g+(1-\g)u]$. For $u\ge q$ this is an equality for the replaced curve. For $u<q$ inverse demand does not change and $Q\ge Q_0$. Integrating shows
+\[
+ K_\g-K_\g^0\ge \g L.
+\]
+
+\textbf{Aggressive offer.} Since $P\ge P_0$, we need only bound how much $\E P_0(rY)$ can decrease when passing from $Y_0$ to the stochastically larger $Y$. The function of $Y$ increases until $1/r$ and then decreases, with total downward variation at most $q$. The two distributions agree above price 1. Integration by parts, or integrating over the decreasing function's level sets, yields
+\[
+ K_r-K_r^0\ge -2q\sup_{1/r\le v\le1}(Q(v)-Q_0(v)).
+\]
+For $u=Q(v)$ the nonnegative concave gap on $[q,1]$ has height at least $uv-R_0(u)$ at $u$. Its doubled area is therefore at least
+\[
+ (1-q)(uv-R_0(u))=[q+(1-q)v](Q(v)-Q_0(v)).
+\]
+This remains valid at $u=1$ by the endpoint limit. The only possible downward jump of $P_0$ above 1 occurs at the top; the negative variation bound uses the appropriate side limits, identical for the two $Y$ laws at an atom.
+Consequently $K_r-K_r^0\ge -2rqL/[1+(r-1)q]\ge -2L$. This proves the stated replacement claim, since the benchmark is unchanged.
+
+
+\newpage
+\hd{Exact tail accounting}
+\sect{4. Shape of the remaining uncertainty}
+For the straightened distribution define $s(z)=P(1/z)/q=Q(1/z)/(qz)$ on $0<z\le1$, with $s(0)=0$. It is nondecreasing, $s(1)=1$, and $1/s$ is convex wherever finite. Indeed $tR(1/t)=V(1/t)$ is a concave nondecreasing perspective. Its increasing inverse $1/Q(v)$ is convex up to the top value, with the left endpoint of a flat inverse chosen at the top. A second perspective gives $1/s(z)=qz/Q(1/z)$. Apart from a possible jump at the lower end of the positive support, $s$ is absolutely continuous on interior compact intervals. It has no singular continuous variation. Conversely these piecewise profiles give valid laws: $1/Q(v)=v(1/s(1/v))/q$ is convex and increasing above 1 and joins the lower branch with increasing slope. Inverting the perspectives recovers concavity of $R$.
+\sect{5. Express prices in inverse coordinates}
+Let $T$ put all valuations above or equal to 1 at 1, preserving the straightened distribution below 1. Then $K_1(T)=q$, $\OPT(T)=q(2-q)$. Write $G(q)=K_\g(T)/q$, $K(q)=K_r(T)/q$. Direct integration against $Q_0$ gives, writing $e=\g+(1-\g)q$ and $b=1+(r-1)q$,
+\begin{align*}
+ G(q)&=2\g\left[\frac q e+\frac{-\log e-(1-\g)(1-q)}{(1-q)(1-\g)^2}\right],\\
+ K(q)&=\frac{2r}{(1-q)(r-1)}
+   \left[\frac{1-q}{b}-\frac{\log(r/b)}{r-1}\right].
+\end{align*}
+For $K_1$ and $\OPT$ the increment over $T$ is the same: $q^2\int_0^1 s(z)^2\,dz$. For the other terms note that, conditional on $Y\ge1$, $Z=1/Y$ has cumulative distribution $N(z)=zs(z)$.
+
+\textbf{Discounted threshold.} The low observations $Y<1$ contribute exactly as under $T$. For a high observation, $P(\g/Z)/q$ is $s(Z/\g)$ when $Z\le\g$ and $\g/[qZ+(1-q)\g]$ when $Z\ge\g$. Integrating by parts against $dN$ and subtracting the $T$ boundary term yields
+\[
+ \frac{K_\g-K_\g(T)}{2q^2}
+ =\int_\g^1\!\frac{\g q z}{[qz+(1-q)\g]^2}s(z)\,dz
+   - \g\int_0^1 z\,s(\g z)\,ds(z).
+\]
+If there is a top atom at $1/z_0$, $N$ jumps at $z_0$ whereas the integrand jumps at $\g z_0$, so these jumps do not coincide. In the last integral the jump of $s$ multiplies $s(\g z_0)=0$.
+
+\textbf{Aggressive threshold.} For $Y<1/r$ nothing changes. For $1/r<Y<1$ use density $q(1-q)/[q+(1-q)Y]^2$ and substitute $z=1/(rY)$. For $Y\ge1$ the increment is the full offer revenue. Hence
+\[
+ \frac{K_r-K_r(T)}{2q^2}
+ =\int_{1/r}^1\!\frac{r(1-q)}{[1+(rz-1)q]^2}s(z)\,dz+\int_0^1 s(z/r)\,dN(z).
+\]
+By Fubini the second term is $\int_{[0,1/r]}(1-N(ru-))\,ds(u)$, at least $\int_{[0,1/r]}(1-ru)\,ds(u)=r\int_0^{1/r}s(u)\,du$.
+
+\textbf{Reduced functional.} Write $D=(\rho-\alpha)/(2w)$ and
+\[
+ B(z)=\begin{cases}r,& z<1/r,\\ r(1-q)/[1+(rz-1)q]^2,&z\ge1/r\end{cases}
+ \ +\ \mathbf1_{z\ge\gamma}\frac{\gamma qz}{[qz+(1-q)\gamma]^2}.
+\]
+Then $(\REV-\rho\OPT)/q\ge A(q)+2wqJ(s)$, with equality for $s=0$ on $[0,1/r]$, where
+\[
+ A(q)=\alpha+w(G+K)-\rho(2-q),\qquad
+ J(s)=\int_0^1 (Bs-Ds^2)\,dz-\gamma\int_0^1 z s(\gamma z)\,ds(z).
+\]
+
+\newpage
+\hd{The candidate in inverse-price coordinates}
+\sect{6. Defining an exact stationary point}
+Use $\lambda=1/r$, and let the eight variables be
+\[
+       \theta=(\gamma,\lambda,w,\ q,u,a,b,p).
+\]
+Take the straightened law below price 1. Its remaining profile has a cutoff and one kink:
+\[
+ T_b(z)=\frac1{1+b(1-z)},\qquad L(z)=\frac1{d-pz},\qquad d=1+b+(p-b)a,
+ \quad s(z)=
+ \begin{cases}0&z<u,\\L(z)&u\le z<a,\\T_b(z)&a\le z\le1.\end{cases}
+\]
+Here $T_b$ is a function, not the capped law of Section 5. We work locally with $0<\lambda<u<a<u/a<\gamma<1$, $0<b<p$, $0<w<1/2$, $0<q<1$. Thus $1/s$ is decreasing convex on its positive domain and the top atom is at value $1/u$. Set $S=\int_0^1 s^2=(a-u)L(u)L(a)+(1-a)T_b(a)$. The performance ratio is
+\[
+ \Psi(\theta)=\frac{(1-2w)(1+qS)+w[K_\gamma/q+K_{1/\lambda}/q]}{2-q+q S}.
+\]
+Take the isolated root $\theta_0$ of $\nabla\Psi=0$ certified on the next page. Our notation $M_0,F_0$ denotes its auction and law; $\rho_0=\Psi(\theta_0)$. The following are rounded representatives, not the definition of the root:
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Discount $\gamma$&0.913549711977536&Monopoly quantile $q$&0.116095892159785\\
+Markup $r$&2.196982455067317&Inverse-price cutoff $u$&0.739636523176521\\
+Weight $w$&0.331177304051620&Kink $a$&0.843711676543135\\
+Second price $\alpha$&0.337645391896759&Slope $b$&16.3210598682021\\
+Random favorite $2w$&0.662354608103241&Slope $p$&114.128983706694\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Relation to [1].} On the price intervals $[0,1],[1,1/a],[1/a,1/u]$ one has $Q(v)=q/(d_i v+e_i)$ with coefficient pairs
+\[
+       (1-q,q),\quad(1+b,-b),\quad(d,-p).
+\]
+This gives piecewise affine revenue with slope sequence $1/u,p/d,b/(1+b),-q/(1-q)$. The knots are $q uL(u),q aT_b(a),q$. Multiplying each slope drop by its knot times one minus that knot and dividing by $K_1$ gives the unit-height triangle weights. They are approximately $0.009907196964303$, $0.046155082757364$, $0.943937720278333$, respectively. The knots and weights agree with the three-triangle parameterization of [1].
+
+\newpage
+\hd{Reproducible numerical certificates}
+\sect{7. Arithmetic for the root and threshold tests}
+On each price interval from page 4 let $D_i(v)=d_i v+e_i$, $H=1/u$. For $t\in(0,1)$ subdivide $[0,H]$ whenever $v$ or $tv$ crosses $1$ or $1/a$; let the corresponding interval indices be $i,j$. The density of $Y$ below $H$ is $q d_i/D_i(Y)^2$, and there is a top atom $q/D_2(H)$ (indices start at 0). Direct integration gives
+\begin{align*}
+ K_t/q&=2tq\left(\sum_{\rm cells}\int\frac{d_i v}{D_j(tv)D_i(v)^2}\,dv
+             +\frac{H}{D_2(H)D_{j(H)}(tH)}\right),\\
+ K_{1/t}/q&=2tq\sum_{\rm cells}\int\frac{d_j v}{D_i(v)D_j(tv)^2}\,dv ,
+\end{align*}
+where the second identity substitutes $Y=tv$. At $t=1$ formulas mean one-sided limits, not the tie-handled $K_1$. The four ranges split at $u,a,u/a$.
+
+For affine positive $A,D$ on $[x,y]$, put $e=A(y)D(x)/(A(x)D(y))-1$. Substitution $s=(v-x)D(y)/[(y-x)D(v)]$ gives
+\[
+ \int_x^y\frac{v\,dv}{A(v)D(v)^2}
+ =\frac{y-x}{D(x)D(y)}
+ \left[(1-f(e))\frac{x}{A(x)}+f(e)\frac{y}{A(y)}\right],
+ \quad f(e)=\int_0^1\frac{(1+e)s}{1+es}\,ds.
+\]
+The last function is $(1+e)(e-\log(1+e))/e^2$ with its removable value at zero. The integral shows $f,f',f''$ are respectively increasing, decreasing and increasing. The verifier evaluates interval endpoints, switching for $|e|<.01$ to the series $f=1-\sum_{j\ge0}(-e)^j/[(j+1)(j+2)]$ and its first two derivatives. Each series has coefficients bounded in modulus by 1, so after degree 36 the error is below $1.02\cdot10^{-74}$.
+
+\textbf{Interval Newton.} The verifier propagates value, gradient and Hessian using ball arithmetic. Floating Newton iterations only select a center $x$. With component radius $10^{-35}$ around $x$, it certifies nonsingularity and the strict inclusion
+\[
+            x-\big[\nabla^2\Psi(X)\big]^{-1}\nabla\Psi(x)
+              \subset \operatorname{int} X
+\]
+for the resulting box $X$ (an interval solve). The interval Newton inclusion theorem gives a unique stationary point in $X$. Positive leading principal minors certify that the $5\times5$ distribution block of the Hessian is positive definite there. Thus at fixed candidate auction, every sufficiently close five-parameter profile has ratio at least $\rho_0$. This check alone does not handle more general laws.
+
+\newpage
+\hd{From a witness to an unrestricted upper bound}
+\sect{8. Why an arbitrary DSIC auction cannot beat $\rho_0$}
+At $F_0$, stationarity in $w$ gives $K_\gamma+K_r=2K_1$, hence $\rho_0=K_1/\OPT$. The replay verifies
+\begin{align*}
+   K_t&\le K_\gamma       && (0<t<1),\\
+   K_s&\le K_r<K_1        && (s\ge1.06),\\
+   K_s&\text{ decreases and }\lim_{s\downarrow1}K_s<K_1 &&(1<s\le1.06).
+\end{align*}
+For the first line below $t=u$, all discounted offers are at most 1, so monotonicity suffices. Elsewhere each subdivided parameter interval passes by direct value enclosure, derivative sign and an endpoint comparison, or strict concavity all the way to the corresponding stationary point using its own analytic range. For the last line the check uses $t=1/s\in[50/53,1]$. These are global tests on continuous intervals.
+
+\textbf{Threshold pairs.} For $0<t<1$, $K_t+K_{1/t}\le2K_1$. Indeed on an atomless regular law the paired auction always sells, but sometimes replaces the high bidder by a uniform choice. Its expected virtual surplus cannot beat that of second price. Pass to the limit using the regular atomless perturbation $R_\varepsilon=(1-\varepsilon)R_0^*+\varepsilon v(1-v)$, where $v$ denotes quantile and $R_0^*$ is the candidate curve. There is no mass at a ratio $t\ne1$, values are uniformly bounded and the second-price benchmark is continuous. Thus for $s\ge1/t$, the pair $(K_t+K_s)/2$ is at most $K_1$: use reciprocal pairing for $s\le1.06$, and the separated maxima otherwise. Two markups or a second-price component obey the same bound.
+
+\textbf{No scale restriction needed.} Here is the log-scale step of [2], specialized to two bidders. Symmetrize and normalize payments to zero at zero reports, which can only improve revenue by IR. Average allocations at scaled profiles $e^z v$ with $z$ uniform on $[0,N]$, rescaling payments by $e^{-z}$. Every scale of any atomless test law remains admissible, so averaging preserves any claimed uniform guarantee. For fixed positive $x,y$, this averaged allocation differs from the allocation at $(x/y,1)$ by at most $2|\log y|/N$. A Helly subsequence of the monotone functions at $(t,1)$ converges at continuity points to $A(t)$; feasibility gives $A(t)+A(1/t)\le1$ almost everywhere. For atomless positive bids this suffices, also for the payment integral, by dominated convergence.
+
+View the right-continuous version of $A$ as the CDF of a threshold, allowing 0 and missing mass at infinity. Feasibility implies its quantiles at $z,1-z$ have product at least 1 almost everywhere when finite positive (otherwise choose a separating continuity point). A zero threshold is paired with infinity and contributes zero. The critical-price identity thus expresses limiting revenue as an average of paired kernel revenues. Apply it first to the smoothings above; their thresholds at 1 give second price. Bounded convergence over pairs and $\OPT(F_\varepsilon)\to\OPT(F_0)$ give the asserted upper bound. No uniformity over auctions in the smoothing limit is required.
+
+\newpage
+\hd{Local optimality for arbitrary regular distributions}
+\sect{9. Remove remote tails without assuming bounded support}
+Fix the candidate auction and $\rho=\rho_0$. Suppose a sequence of regular laws converges weakly to $F_0$ and violates the guarantee. In this and the next two sections, unstarred shape parameters refer to the sequence or to their limiting values as specified. Strict inequalities at the limit suffice.
+
+The quantiles converge at every interior quantile because $F_0$ has continuous inverse demand there. The concave revenue curves therefore converge locally uniformly on $(0,1)$. Their maximizers converge to the unique interior maximizer of the limit: any two nearby points on opposite sides with strictly smaller revenue trap every maximizer between them, by concavity. The normalizing prices converge to 1. In particular $q\to q_0$, and the strict condition of Section 3 holds for large indices. Straighten below price 1, and use $J$ of page 3, which is a lower bound with the unshifted terms $A(q)$ unchanged.
+
+On every closed interval inside $(u_0,1)$ the reciprocal functions $y=1/s$ converge uniformly to the limiting profile there, by convergence at continuity prices and convexity. On compact subintervals of either affine piece, all one-sided slopes converge uniformly to the limiting slope, by bounding them between nearby secants.
+
+\textbf{Top band.} Replace $y$ on $[\gamma,1]$ by the chord $1+b(1-z)$ through its two endpoints. This preserves convexity, decreases $s$, and decreases the ordinary integral since $B(z)\ge r(1-q)/[1+(r-1)q]^2>2D$. In the negative integral only the integrator on this band changes, because $\gamma z\le\gamma$. Integration by parts against the increasing function $z s(\gamma z)$ shows $J$ cannot increase. This action fixes $b$, which converges to the candidate value.
+
+\textbf{Remote lower end.} Take $t=0.808$, $x=0.742$. Delete $s$ below $\gamma t$, retaining its value at the cutoff. The lost negative term below $x$ is at most $\gamma x s(x)s(\gamma x)$. On $[x,t]$ change variables $v=\gamma z$. The old $J$ minus the new is at least
+\[
+ -\gamma x s(x)s(\gamma x)+
+ \int_{\gamma x}^{\gamma t}\!
+ \left[B(v)-D s(v)-\frac{v}{\gamma}s'(v/\gamma)\right]s(v)\,dv .
+\]
+We discarded a nonnegative ordinary cost below $\gamma x$. At the limit, throughout $[\gamma x,\gamma t]$, $s$ is zero, and for all nearby profiles it is bounded by the extrapolated reciprocal tangent $L$ from $t$ defined on page 8. The bracket with $s$ replaced by this bound is uniformly positive, and its integral exceeds $\gamma x s(x)$ by more than $0.010$ at the limit (verified on page 9). Uniform convergence of the slopes on $[x,t]$ preserves strict positivity. Since $s(v)\ge s(\gamma x)$ here, deletion cannot raise $J$. This controls arbitrarily long, light tails, including the effect of a displaced top atom.
+
+\newpage
+\hd{The cutoff and the middle band}
+\sect{10. Project the lower band to a single threshold}
+At $t$ choose any supporting slope $-p$ of $y$ from the untruncated positive profile. Write $L(z)=1/[y(t)+p(t-z)]$ on the left, and extend its denominator affinely. Where the profile is positive below $t$, $e(z)=y(z)-1/L(z)$ is convex, nonnegative and zero at $t$. Thus $e(z)/(t-z)$ and $(t-z)L(z)$ are nonincreasing there. Their product is $eL$, so $s/L=1/(1+eL)$ is nondecreasing. Extend this ratio by zero outside the support. Since it ends at 1, it is a cumulative distribution on $[\gamma t,t]$.
+
+Consequently $s$ on this band is an average of $L(z)\mathbf1_{z\ge\ell}$ for random $\ell$ in that interval. Keep $s$ fixed above $t$. There is no interaction within the band because the shifted argument is below the cutoff, except at an endpoint where the integrator is continuous. A truncation at $t$ itself has zero jump multiplier. The remaining shifted contribution is linear in the band profile. The ordinary cost is concave in $s$. Hence some single threshold does at least as badly as the average. Select a minimizer of the continuous function
+\[
+       \ell\longmapsto\int_{\ell}^{t}
+       \left[B(z)-D L(z)-\frac z\gamma s'(z/\gamma)\right]L(z)\,dz .
+\]
+These functions converge uniformly: $s$ above $t$ converges uniformly on $[t,t/\gamma]$, and integration by parts against the smoothly converging weights handles the Stieltjes term. At the limit the unique minimum is $\ell=u_0$, as checked on page 9. Thus the selected $\ell$ converges to $u_0$.
+
+\sect{11. Compare the remaining profile to a two-line envelope}
+Let $a$ be the intersection of $1/L$ and $1/T_b$. By convergence, $t<\gamma^2<a<\gamma$ and $p>b$ for large indices. Write $U=L$ from $\ell$ to $a$, $U=T_b$ above $a$, and zero below $\ell$. On $[t,\gamma]$ one has $V\le s\le U$, where $1/V$ is the chord between $1/L(t)$ and $1/T_b(\gamma)$. Put $\delta=U-s$, zero outside this band and at its endpoints.
+
+Expand the shifted difference in $J(s)-J(U)$ as
+\[
+  \gamma\int z\,\delta(\gamma z)\,ds(z)+\gamma\int z\,U(\gamma z)\,d\delta(z).
+\]
+The first term is an ordinary integral of $(z/\gamma)s'(z/\gamma)\delta(z)$. For the second, integrate by parts. Since $\gamma^2<a$, the continuous derivative of $\gamma z U(\gamma z)$ over the band is bounded above by $\gamma d L(\gamma z)^2$, where $d=y(t)+pt$; the one jump is $\ell L(\ell)$ at $z=\ell/\gamma$. Therefore, with $E$ specified next,
+\[
+       J(s)-J(U)\ge\int_t^\gamma E(z)\delta(z)\,dz
+                          -\ell L(\ell)\delta(\ell/\gamma).
+\]
+
+\newpage
+\hd{Signed integral checks and local conclusion}
+\sect{12. A paid-for jump}
+For $h=\gamma^2$ define $W(z)=V(z)$ on $[t,\gamma]$ and $W(z)=T_b(z)$ above $\gamma$. Since $-y'\ge b$ on the middle band, the preceding comparison holds with
+\[
+   E(z)=\frac z{\gamma}bW(z/\gamma)^2-B(z)
+         +D(U(z)+V(z))-\gamma d L(\gamma z)^2 .
+\]
+Take $c=0.830$. At the candidate $\ell/\gamma<c<a$, $E>0$ on $[c,\gamma]$ and the following expression is greater than $0.000029$:
+\[
+ \int_c^a E(z)(z-t)L(z)\,dz+\int_t^c\min(0,E(z))(z-t)L(z)\,dz
+        -\ell L(\ell)(\ell/\gamma-t)L(\ell/\gamma).
+\]
+These strict signs persist for nearby parameters. On $(t,a]$, the quotient
+\[
+ \frac{\delta(z)}{(z-t)L(z)}
+   =s(z)\frac{y(z)-1/L(z)}{z-t}
+\]
+is nonnegative and nondecreasing: it is the product of two such functions by convexity. For the positive integral above this multiplier is at least its value at $c$, and in both negative terms it is at most that value. The rest of the integral over $[a,\gamma]$ is nonnegative. This proves $J(s)\ge J(U)$, including the shifted jump.
+
+\sect{13. Other strict checks used in the projection}
+In this paragraph only, use the exact limiting parameters of page 4. Define
+\[
+ \phi_1(z)=B(z)-D L(z)-(z/\gamma)pL(z/\gamma)^2,\qquad
+ \phi_2(z)=B(z)-D L(z)-(z/\gamma)bT_b(z/\gamma)^2.
+\]
+For the remote-tail test, $\phi_1>0$ on $[\gamma x,\gamma t]$ and $\int_{\gamma x}^{\gamma t}\phi_1(z)\,dz-\gamma xL(x)>0.010$. For the threshold test the integrand on page 8 is $\phi_1 L$ until $\gamma a$ and $\phi_2 L$ thereafter. On the first piece $\phi_1$ decreases strictly and vanishes at $u$ by stationarity in $u$: varying only the cutoff near $u$ changes exactly this integral. On the second piece no competitor can recover the gap, since
+\[
+ -\int_u^{\gamma a}\phi_1 L\,dz+
+    \int_{\gamma a}^t\min(0,-\phi_2 L)\,dz>0.003 .
+\]
+All checks on this page use 512 interval rectangles per displayed subinterval, splitting at $h$ and $a$ where needed.
+
+\textbf{Conclusion.} The projected profile $U$ lies in the five-parameter family, converges to $F_0$, and has cutoff above $1/r$, so the reduced surplus is exact there. Section 7 shows it cannot violate the bound. Every projection weakly decreased the reduced surplus, contradicting the original violation. This proves the local assertion, not a global saddle point.
+
+\newpage
+\hd{A separate global guarantee}
+\sect{14. An unconditional lower bound}
+Here take $\g=.932$, $r=2.285$, $c=w=.283$ and $\rho=.5301$. For $q\ge.7$, $P(\gamma Y)\ge\gamma P(Y)$ gives $K_\gamma\ge\gamma K_1$ (ties can only help). The triangle through $(0,0),(q,q),(1,0)$ lies below $R$, so $K_1\ge q$ and $\OPT-K_1\le q(1-q)$. Hence $\OPT/K_1\le2-q$; $\alpha+c\gamma>1.3\rho$ suffices. For $q<.7$ use Section 3, since $\alpha+c\gamma>2c$. Lower-bound $B(z)$ of Section 5 by
+\[
+ B_0(q)=\min\left\{\frac{r(1-q)}{[1+(r\gamma-1)q]^2},
+ \frac{r(1-q)}{[1+(r-1)q]^2}+\frac{\gamma^2q}{[\gamma+(1-\gamma)q]^2}\right\}.
+\]
+Fix any constant $B\le B_0(q)$ with $B\ge D$. At differentiability points with $u=s(z)>0$ put $p=zs'(z)\ge0$. The supporting line to the convex function $1/s$ implies
+\[
+ s(\g z)\le\frac{u}{1+(1-\g)p/u}.
+\]
+When $\g z$ is below the support the same inequality is automatic. Thus the dangerous term in Section 5 is controlled by a function of only $u$ and $p$.
+
+Choose a nonnegative continuous piecewise linear potential $W$ on $[0,1]$, $W(0)=0$. It suffices that at every positive $u$ away from its breakpoints,
+\begin{equation}
+ W'(u)\ \ge\ \g u
+ \left[1-\sqrt{\frac{1-\g}{\g}
+   \left(\frac{B}{u}-D+\frac{W(u)}{u^2}\right)}\right]_+^2.
+ \label{eq:pot}
+\end{equation}
+Indeed, with $C=Bu-Du^2+W(u)\ge0$, the right side is
+\[
+ \sup_{p>0}\left\{\frac{\g u}{1+(1-\g)p/u}-\frac C p\right\}.
+\]
+This follows by differentiating or completing a square. In particular
+\[
+ \frac{\g u p}{1+(1-\g)p/u}-(Bu-Du^2)
+ \ \le\ W(u)+pW'(u)=\frac{d}{dz}\big[zW(s(z))\big].
+\]
+The inequality at $p=0$ follows from $C\ge0$. A level set at a breakpoint can have positive length only where $p=0$ almost everywhere. The potential is nondecreasing, so a jump of $s$ adds nonnegative potential and no discounted loss. Integrate on the interior of the positive support and pass to the endpoints by monotone convergence of the finite nonnegative terms. This proves $J\ge-W(1)$.
+
+\sect{15. Construct the potential using rational numbers only}
+On each interval $[(j-1)/N,j/N]$ take a constant slope. Because $W$ is nondecreasing, the right side of \eqref{eq:pot} is at most the bound obtained by replacing $u$ by $j/N$ and $W(u)$ by $W((j-1)/N)$. Round this bound upward, as follows. Let $N=512$, $T=10^{12}$, $b_*=\lfloor TB\rfloor$, $d_*=\lceil TD\rceil$, and $W((j-1)/N)=w/T$, starting at $w=0$. Compute
+\begin{align*}
+ k_j&=\left\lfloor\sqrt{\frac{T(1-\g)}{\g j^2}
+         (b_*Nj-d_*j^2+wN^2)}\right\rfloor,\\
+ w&\longleftarrow w+\left\lceil
+      \frac{\g j\,\max(T-k_j,0)^2}{TN^2}\right\rceil .
+\end{align*}
+\newpage
+\hd{Reproduction and limitations}
+The integer square-root operation after flooring the radicand gives precisely this $k_j$. The update defines the next endpoint of the linear interpolation. Rounding the square root down and the update up makes the chord slope at least the required upper bound on the right side, so the constructed $W$ satisfies \eqref{eq:pot}.
+\sect{16. Check the remaining scalar inequality}
+For each interval $[\ell,h]\subset[0,0.7]$, use the constant $B$ computed from $B_0(q)$ on page 10 by taking $q=h$ everywhere except the numerator of the positive addend $\g^2q$, where we take $q=\ell$. The code checks $b_*\ge d_*$ on every interval used. It remains to prove
+\[
+ A(q)-2cqW(1)>0\quad\text{throughout }[\ell,h].
+\]
+Write $y=1-q$ and $t=(r-1)/r$. The following convergent power series follow by expanding the logarithms and geometric factors on page 3:
+\[
+ G=2\g\sum_{i\ge0}\left(q+\frac{y}{i+2}\right)((1-\g)y)^i,\qquad
+ K=\frac2r\sum_{i\ge1}\frac i{i+1}\,y(ty)^{i-1}.
+\]
+At the endpoints, keeping $i=0,\ldots,10$ for $G$ and $i=1,\ldots,32$ for $K$ gives lower bounds. The first series also reads $G=2\g[1-\sum_{i\ge0}(\g-1/(i+2))(1-\g)^iy^{i+1}]$, so $G''\le0$. Differentiating the second series twice and bounding $i/(i+1)$ by one gives $K''\le4r(r-1)$. Therefore the chord of $A-2cqW(1)$ can exceed the function by at most $cr(r-1)(h-\ell)^2/2$. The verifier subtracts this error from the smaller endpoint lower bound, bisecting if needed.
+
+\textbf{Replay.} Run \texttt{python3 certificate\_5301.py} (standard Python 3.8 or newer, assertions enabled). All decisions use exact fractions and integers. The run accepts 20 intervals. The smallest lower bound on $(\REV-\rho\OPT)/q$ among them exceeds $0.0000152$, on $[63/640,133/1280]$. The decimal display plays no role. Together with Section 3 this proves the claimed guarantee, conditional only on the analytic derivation and the checkable integer computation.
+
+\sect{17. Replay the candidate checks}
+Run \texttt{python3 saddle\_certificate.py} with \texttt{python-flint==0.9.0} and assertions enabled. It uses 224-bit Arb ball arithmetic. It verifies the stationary point, threshold inequalities, Hessian tests, and strict integral comparisons on page 9. It does not verify the human analytic argument or certify the global lower bound on its own.
+\sect{Sources}
+{\small
+[1] J. Anunrojwong, \href{https://arxiv.org/pdf/2608.02479v2}{\textit{Robust Scale-Free Auctions}}, v2, 16 August 2026. Sections 2, 6--7 and Appendices E, G, H.\\
+{}[2] J. Hartline, A. Johnsen and Y. Li, \href{https://arxiv.org/pdf/2510.21231v2}{\textit{Scale-robust Auctions}}, v2, 28 August 2026. See especially Appendix A.\\
+{}[3] A. Allouah and O. Besbes, \href{https://doi.org/10.1287/mnsc.2019.3459}{\textit{Prior-Independent Optimal Auctions}}, Management Science, 2020.\\
+{}[4] R. Myerson, \href{https://doi.org/10.1287/moor.6.1.58}{\textit{Optimal Auction Design}}, Mathematics of Operations Research, 1981.
+}
+\newpage
+\hd{Sharper guarantee $\cdot$ Outer region}
+\sect{18. A second auction and a $0.5317$ global guarantee}
+Use the same mechanism as on page 1 with the following \emph{exact rational} parameters:
+\[
+ \gamma=.905,\quad r=2.23,\quad w=.324,\quad \alpha=.352,\quad
+ \rho=.5317,\qquad D=(\rho-\alpha)/(2w).
+\]
+For $q\ge.8$ use the first argument of Section 14: $\alpha+w\gamma>1.2\rho$. For $q\le.8$ the test in Section 3 holds at $.8$, hence throughout. It remains to show
+\[
+             A(q)+2wqJ(s)\ge0\qquad(0<q\le.8).
+\]
+Write $B_R(z)=r(1-q)/[1+(rz-1)q]^2$. On the outer intervals $[0,.05]$, $[.25,.8]$ repeat Sections 14--16 with $N=1024$, $T=10^{14}$. To accommodate a coarse lower bound $B$ on $B(z)$ below $D$, take $b_*=\lfloor TB\rfloor$, $d_*=\min(b_*,\lceil TD\rceil)$. Construct the potential with coefficients $b_*/T,d_*/T$ and use
+\[
+             J(s)\ge-W(1)-[D-d_*/T]_+
+\]
+because $\int s^2\le1$. These checks pass on 1 and 6 intervals respectively. Separately, the same chord argument on twenty intervals of width $.01$ verifies
+\[
+        A(q)/(2wq)\ge .05\qquad(.05\le q\le.25).
+\]
+The file \texttt{outer.py} performs these rational checks and the potential calculations below.
+\sect{19. Keep the top two inverse-price bands}
+Henceforth $q\in[.05,.25]$. In this range $B(z)>2D$ everywhere. If $C=s(\gamma)\le.05$, then $J\ge-\gamma C$ suffices. Otherwise replace the reciprocal on $[\gamma,1]$ by its chord, as on page 7, so $s=T$ there. Define
+\[
+ h=\gamma^2,\quad k=\gamma-h,\quad b=\frac{1-C}{C(1-\gamma)},\quad
+ T(z)=\frac1{1+b(1-z)},\quad \theta=T(h)=\frac C{1+\gamma(1-C)} .
+\]
+Then $s\le T$ below $\gamma$ by convexity. Write $m=s(h)=M\theta$, $M\in[0,1]$, $u=m/C$, $P=(1-u)/k$. For $h\le z\le\gamma$ and $m>0$ the chord of $1/s$ on $[h,\gamma]$ and its extrapolation give
+\[
+ V(z)=\frac m{1-P(z-h)}\le s(z)\le T(z),\qquad
+ s(\gamma z)\le L(z)=\frac m{1+P\gamma(\gamma-z)}.
+\]
+The secant from $z$ to $\gamma$ gives $s'(z)\ge s(z)(1-s(z)/C)/(\gamma-z)$ almost everywhere. If $m=0$, take $V=L=0$ below $\gamma$; no derivative estimate will then be needed.
+\newpage
+\hd{Sharper guarantee $\cdot$ Charging the nonlocal cost}
+\sect{20. Spend the lower band's surplus only where it is needed}
+Choose $a\in\{1,2\}$ with $am\le B_R(h)$; $a=1$ is always possible. On $[0,h]$ reserve coefficient $am$ of $B(z)$. If $m>0$, apply Sections 14--15 to $s(hx)/m$ on $0\le x\le1$, with constant ordinary coefficient $a$ and the same $D$. The reserved integral, including the whole shifted term on $[0,h]$, is at least $-hm^2 W_a$, with
+\[
+             W_1=.165704,\qquad W_2=.091021
+\]
+by the endpoint calculation with $N=4096$ and $T=10^{14}$. The bound holds trivially if $m=0$. In particular a jump at $h$ is counted here, not on the next band.
+
+Keep the excess coefficient on $[\gamma h,h]$, discarding it elsewhere. Let $\lambda(z)=B_R(\gamma z)-am$ for $z\in[h,\gamma]$. The kept excess plus the middle shifted term is
+\begin{align*}
+ &\gamma\int_h^\gamma s(\gamma z)[\lambda(z)-zs'(z)]\,dz\\
+ &\hspace{12pt}\ge -\gamma\int_h^\gamma zL(z)s'(z)\,dz
+       +\gamma\int_h^\gamma L(z)\min\{\lambda(z),zs'(z)\}\,dz .
+\end{align*}
+For $m>0$ this follows pointwise from $0\le s(\gamma z)\le L$. For $m=0$ both sides vanish, including any jump contribution. The first term on the right becomes, by parts,
+\[
+       -hmC+\gamma hmL(h)+\int_h^\gamma G(z)s(z)\,dz,
+       \qquad G(z)=(\gamma zL(z))'=
+        \frac{\gamma(1+Ph)m}{[1+P\gamma(\gamma-z)]^2}.
+\]
+Likewise the shifted term on $[\gamma,1]$ is $-\int_h^\gamma H(z)s(z)\,dz$ with $H(z)=(z/\gamma)bT(z/\gamma)^2$. Thus all terms depending on $s$ in the middle band have integrand bounded below at $v=s(z)$ by
+\[
+   \phi_z(v)=[B_R(z)-H(z)+G(z)-Dv]v+
+       \gamma L(z)\min\left\{\lambda(z),\frac{zv(1-v/C)}{\gamma-z}\right\}.
+\]
+This is concave in $v$, so its minimum on $[V,T]$ is attained at an endpoint. It is important here that the secant lower bound is used only in the positive credit, not as a substitute for $s'$ in the loss.
+
+\textbf{Endpoint difference.} Set $Z(z)=zbT(z)^2=zT(z)(1-T(z)/C)/(\gamma-z)$. With all functions at $z$, the possible loss $\pos{\phi_z(T)-\phi_z(V)}$ is bounded by
+\[
+ \Delta(z)=(T-V)\pos{B_R-H+G-D(T+V)+
+           \gamma LzbT\,\mathbf1_{\{T+V<C\}}}.
+\]
+Indeed the difference between the two minima is at most
+$z(T-V)[1-(T+V)/C]_+/(\gamma-z)$; use $(1-T/C)/(\gamma-z)=bT$.
+\newpage
+\hd{Sharper guarantee $\cdot$ A three-variable inequality}
+\sect{21. The remaining finite test}
+Substitute $T$ in the middle integrand and subtract the bound $\Delta$ on page 13. In the term $\int GT$, integrate by parts again. Its boundary terms are $hmC-\gamma h\theta L(h)$, and the remaining term is $-\gamma\int LZ$. Define
+\begin{align*}
+ {\cal F}(q,C)&=\frac{A(q)}{2wq}
+     +\int_h^1 (B(z)-DT(z))T(z)\,dz
+     -\gamma\int_\gamma^1 z b T(z)^2 T(\gamma z)\,dz,\\
+ {\cal P}(q,C,M)&=\gamma h(\theta-m)L(h)+hm^2 W_a\\
+ &\hspace{9pt}+\gamma\int_h^\gamma L(z)\pos{Z(z)-B_R(\gamma z)+am}\,dz
+           +\int_h^\gamma\Delta(z)\,dz.
+\end{align*}
+We have proved $A(q)/(2wq)+J(s)\ge{\cal F}-{\cal P}$. The file \texttt{inner.cpp} verifies $\mathcal F>\mathcal P$ throughout
+\[
+       .05\le q\le.25,\qquad .05\le C\le1,\qquad 0\le M\le1 .
+\]
+The coefficient $a=2$ is selected on a box if the test $2m\le B_R(h)$ succeeds; otherwise $a=1$ is checked and used. There is no optimization hypothesis about the shape of the adverse distribution.
+
+\sect{22. Lower bounds on $\mathcal F$ from its corners}
+At each corner the verifier keeps terms up to $i=16,48$ in the two series of Section 16, respectively. It uses $\int_h^1 T^2=(1-h)\theta$ and evaluates the other three integrals using Section 7's formula, valid also with any affine numerator in place of $v$. For $v=1+e$ the integration weight $f(e)$ obeys $f(v-1)=1-f(1/v-1)$ by reversal. For $0<v<1$ truncate Section 7's series after $j=J$ and enclose the residual magnitude by $(1-v)^{J+1}/[(J+2)(J+3)v]$. A tiny interval straddling 1 uses $f(0)=1/2$ and $0\le f'\le1$ there, immediate from its integral.
+
+On a box of widths $\delta q,\delta C$ and lower endpoints $q_-,C_-$, subtract from the least of the four corner values
+\[
+  \frac{r(r-1)+(1-\gamma)/\gamma}{4q_-}(\delta q)^2
+           +\frac{4+4/C_-}{8}(\delta C)^2 .
+\]
+For the first term interpolate $q{\cal F}$, then divide by $q$. Its second derivative in $q$ is at most $2r(r-1)+2(1-\gamma)/\gamma$: use Section 16, concavity of $q B_R$ for $z\ge h$ in this range, and $\partial_q^2[\gamma q^2z/(\gamma+q(z-\gamma))^2]\le2/\gamma$ for $z\ge\gamma$. The resulting interpolation weights after division are still nonnegative and sum to 1. For the second term interpolate $\mathcal F$ in $C$ at fixed $q$, with the curvature bound proved next.
+\newpage
+\hd{Sharper guarantee $\cdot$ Replaying the certificate}
+\sect{23. Curvature in $C$}
+With $x=(1-z)/(1-\gamma)$, $T=C/[C+(1-C)x]$, so $\partial_C^2T=2x(x-1)/[C+(1-C)x]^3$. This is nonpositive above $\gamma$, and at most 4 on $[h,\gamma]$. The ordinary positive term contributes curvature at most $4rk$; $-D(1-h)\theta$ is concave.
+
+For the negative shifted term substitute $z=\gamma+(1-\gamma)v$. Its integrand is $-\gamma z\,C^2(1-C)Y$, where
+\[
+       Y=[1+\gamma(1-C)(1-v)]^{-1}[1-(1-C)v]^{-2}.
+\]
+Since $Y$ is log-convex in $C$, $\partial_C^2Y\ge0$. Write $W=1-(1-C)v$. Then $Y\le W^{-2}$ and $-2vW^{-3}\le\partial_C Y\le\gamma W^{-2}$. Using $\int_0^1 W^{-2}=1/C$ and $\int_0^1 vW^{-3}=1/(2C^2)$ bounds the second derivative of the negative shifted term by
+\[
+ \gamma\left(\frac{\pos{6C-2}}C+\frac{\pos{4C-6C^2}}{C^2}
+                       +2\gamma\pos{3C-2}\right)
+ \le\gamma(4/C+2).
+\]
+Adding $4rk$ gives $\partial_C^2{\cal F}\le4+4/C$ as used on page 14.
+\sect{24. Upper bounds on $\mathcal P$}
+Divide $[h,\gamma]$ into $N$ equal cells, of width $d=k/N$. For $X=Z-B_R(\gamma z)+am$, one has $X'\ge0$ and $X''\ge-6r^3q^2\gamma^2$, by direct differentiation. Thus $[X]_+$ is at most the chord of the endpoint values $[X+6r^3q^2\gamma^2d^2/8]_+$. Multiply by the chord of the convex increasing $L$. Both chords are nonnegative and increasing, so their product is convex and bounded above by the chord of its endpoint products. This gives an upper trapezoid sum. For $\Delta$ use ordinary interval rectangles with $T,L,V,H,G$ all increasing in $z$; the indicator is retained unless $T+V\ge C$ is certified on that cell. The endpoint $V(\gamma)$ need never be evaluated.
+
+\textbf{Computation.} All arithmetic decisions in \texttt{inner.cpp} use integer enclosures with denominator $2^{36}$ and signed 128-bit intermediates. The starting box rounds the lower bounds outward. Failed boxes bisect the longest weighted side; $N=12,24,48$ at successive depths. Run with assertions enabled:
+\begin{verbatim}
+python3 outer.py
+g++ -std=c++20 -O3 -ftrapv inner.cpp -o inner && ./inner
+\end{verbatim}
+The replay accepts 59,697 leaves, depth at most 26, with minimum certified gap $1099/2^{36}$ in the three-variable inequality. This proves the new lower bound, subject to checking the analytic argument and integer implementation. The gap for this intermediate bound is about $0.0004364$.
+\newpage
+\hd{Global structure for the conjectured auction}
+\sect{25. A finite reduction, not yet the sharp lower bound}
+Return to the exact stationary auction of Section 6. Write $F(q)=A(q)/(2wq)$, $g=\gamma$, $\lambda=1/r$ and $C=s(g)$. The following result restricts the adversary before the final global argument.
+
+\textbf{Claim.} If the conjectured auction fails to guarantee $\rho_0$, it fails on a law with
+\[
+ .105\le q\le .132,\qquad .28\le C\le .8,\qquad
+ \ell>.64g>\lambda,
+\]
+where $s$ jumps from zero to a positive value at $\ell<g$, and $y=1/s$ is piecewise affine on $[\ell,1]$. All its interior knots lie in $(\ell/g,g)$; there are at most eight. No three can lie in one interval $[a,a/g]$. In quantile space this means at most ten triangle components, including the top atom and the monopoly-price knot. In particular the markup estimate on page 3 is exact for the resulting law.
+
+\textbf{Outer checks.} Use Sections 3 and 14--16 with cutoff $.8$ in place of $.7$. The file \texttt{candidate\_outer.py} uses rational enclosures from the isolated root, $N=1024$, $T=10^{14}$, rounding $g$ upward in the potential since the right side of (1) increases with $g$. Where the rounded $B$ lies below the rounded $D$, use $D'=B$ and subtract $\max(0,D-D')$ from the lower bound on $J$. This proves strict positivity for $q\le.05$ and $q\ge.27$, and $F\ge .05$ on the middle interval. There $B>2D$ everywhere.
+
+\textbf{Attainment.} Minimize $F+J$ on the middle interval, allowing all nondecreasing right-continuous $s\in[0,1]$ with $s(1)=1$ and convex reciprocal wherever positive, including profiles with nonzero limit at zero. A negative value is necessary for failure. By monotone subsequence selection we may pass to limits at continuity points; the limiting reciprocal is convex on the positive interior by taking limits of secants and extends to $1$ continuously if the interior is nonempty, by the chord bound to $1$. The only possible jump is at the left endpoint $\ell$ of the positive support. The ordinary integral converges by domination. For the shifted term, couple the measures $ds$ by their quantiles (include initial mass at zero). The coupled arguments $z_i$ converge almost surely to $z$, and $z_i s_i(gz_i)\to z s(gz)$ except possibly at $gz=\ell>0$, which has zero limiting mass. At $z=0$ the prefactor suffices. Thus a negative minimum is attained. Its $q$ is interior; $J\ge-gC$ forces $C>.05$. Also $\ell<g$, since otherwise the loss vanishes. Straighten the top band as on page 7, so $s=T_b$ there and $b=(1-C)/(C(1-g))$.
+
+\newpage
+\hd{Cutoff and dilation}
+\sect{26. A genuine cutoff and forced subsequent growth}
+If $\ell=0$, put
+\[
+ P(x)=\int_0^x[B(gz)-Ds(gz)]\,dz-\int_{[0,x]} z\,ds(z).
+\]
+This is continuous, and positive for small $x>0$ since $\int_0^x z\,ds(z)=o(x)$. Choose a first positive running maximum $P(v)$ on such a short interval, i.e.\ the first attainment of its positive maximum. Delete $s$ below $gv$. The old $J$ minus the new is $g\int_0^v s(gz)\,dP(z)>0$: integration by parts gives a nonnegative initial term and the integral of $P(v)-P(z)>0$ against $d[s(gz)]$ for $0<z<v$. Either the initial value is positive or some mass lies there. The new jump has zero loss multiplier. This is a contradiction.
+
+Put $t=\ell/g<1$. Project $[\ell,t]$ as in Section 10, using any supporting slope at $t$ and any new cutoff in $[\ell,t]$. There is no shifted self-interaction on this band. Strict concavity of the $-Ds^2$ term forces the mixing distribution of thresholds to be a point mass, since otherwise its variance is positive on an interval. Thus $y$ is affine from $\ell$ to $t$, with $s(\ell)>0$. Using either supporting slope also shows there is no corner at $t$.
+
+Deleting everything below $gv$ for any $t\le v\le1$ gives
+\[
+ \int_t^v z\,s(gz)\left(ds(z)-[B(gz)-Ds(gz)]\frac{dz}{z}\right)\ge0 .
+\]
+Divide the signed measure by its positive increasing weight using integration by parts on its nonnegative prefixes. Consequently
+\[
+ s(v)\ge s(t)+\int_t^v[B(gz)-Ds(gz)]\frac{dz}{z}.
+\]
+
+\sect{27. Stationarity in scale}
+Write $B_R(z)=r(1-q)/[1+(rz-1)q]^2$, and $W=bB_R-zB_R'$ on $[\lambda,g]$. Use the admissible dilations $s_\tau(z)=s(\tau z)/s(\tau)$, $\tau$ approaching 1 from below. After rescaling both integrals the ordinary term has kernel $B(z/\tau)$ and prefactor $1/(\tau s(\tau))$, while both quadratic terms have prefactor $1/(\tau s(\tau)^2)$. The left derivative at the minimum is nonpositive, giving
+\[
+ (1+2b)J\ \ge\ B(1)-D-gbC+\int_0^1(bB-z B'_{\rm ac})s\,dz
+                    -gqC+q s(\lambda-).
+\]
+The last two terms come from jumps $q$ at $g$ and $-rq$ at $\lambda$. The derivative exists because $s=T_b$ near 1 and $s$ is continuous at $g$.
+
+\newpage
+\hd{Replaying localization}
+\sect{28. Two constraints on the middle-band mass}
+Let $I=\int_g^1 BT_b$, $I_2=\int_g^1 BT_b^2$, $Q_*=-\partial_q B_R$, and
+\begin{align*}
+ f &= F'(q)+\partial_q I,\\
+ d &= (1+2b)F-D-gbC+g C B_R(g)+(1+b)I_2+bI .
+\end{align*}
+Stationarity in $q$ yields $f=\int_\lambda^g Q_*s$. Integrate the top band by parts in Section 27, using $T_b'=bT_b^2$ and $bzT_b^2=(1+b)T_b^2-T_b$. Discarding nonnegative contributions at and below $\lambda$ gives
+\[
+      d+\int_\lambda^g W s\ \le\ (1+2b)(F+J)<0.
+\]
+On $[\lambda,g]$, $Q_*>0$ and $W=(b+q)B_R+q(1-q)Q_*$. Since $B_R/Q_*=(1-q)(1+qu)/(1+(2-q)u)$ decreases with $u=rz-1$, we also need $d+\Lambda f<0$ with $\Lambda=W(g)/Q_*(g)$.
+
+\textbf{Computation.} Run \texttt{python3 localization.py} with the dependencies of Section 17. On each rational $(q,C)$ box enclose $F$ by endpoint values with chord error $r(r-1)(\Delta q)^2/(4q_{\min})$: apply Section 16 to $A$ then divide its chord by $2wq$. The upper side uses $A''\ge0$: for powers $j\ge2$ the positive $K$ coefficients dominate the negative $G$ coefficients by page 11's series, since $(r-1)/r>1-g$ and $\frac{2}{3r}((r-1)/r)>g(1-g)$. Thus $qA'-A$ increases, giving endpoint bounds for $F'$. Compute $I$ by Section 7, differentiating in $q$ for $f$ and using $I_2=I-C(1-C)\partial_C I$. Excluding boxes with $f<0$, $d>0$ or $d+\Lambda f>0$ proves the stated localization of $q,C$ in 1,491 accepted leaves.
+
+If $t\le .64$, start $V_0=0$ at $z_0=.64$; use 16 equal cells to $z_{16}=g$. Lower-bound $s$ on each cell by its left-end lower bound $V_i$. For $i<15$ take $V_{i+1}$ as the maximum of the right-endpoint sum through that cell of $[B_R(gz)-DT_b(gz)]/z$ and the reciprocal chord bound $V_i(16-i)/(15-i+V_i/C)$. Section 26 justifies the sum because its integrand is decreasing and $s\le T_b$. Apply these lower bounds in $\int Q_*s\le f$, $d+\int Ws<0$, and $d+\Lambda f+\int(W-\Lambda Q_*)s<0$ on $[.64,g]$. This excludes the case in 448 further leaves.
+
+\newpage
+\hd{A sparsity theorem from second variation}
+\sect{29. Narrow intervals cannot contain three knots}
+Write $\nu=y''$ on $(\ell,1)$ as a finite nonnegative measure (finite by Section 26). We have
+\[
+ y(z)=1+b(1-z)+\int (x-z)_+\,d\nu(x).
+\]
+For a Lipschitz perturbation $y+\epsilon H$ with $H(1)=0$ keeping the cutoff fixed, the first variation of $J$ is $-\int Hs^2\,dK$ where, on $[\ell,1]$,
+\[
+ dK=(B-2Ds)\,dz-\mathbf 1_{z<g}(z/g)s'(z/g)\,dz +d[gz s(gz)] .
+\]
+This follows by expanding the shift and integrating by parts as on page 8; the atom at $t$ is included. Set $M(x)=\int_\ell^x (x-z)s(z)^2\,dK(z)$. Adding an infinitesimal positive knot at $x$ shows $M\le0$. Decreasing $\nu$ proportionally now gives $M=0$ on its support by continuity. There is no knot at $g$: were $M(g)=0$, $M'(g)=0$ at this interior maximum, impossible since $M''>0$ above $g$.
+
+Suppose three support points lie in an open interval $I=(a,c)$ with $gc<a$. Choose three disjoint subintervals inside $I$ of positive $\nu$-mass. A nonzero signed combination $\eta$ of the three restrictions of $\nu$ has total mass and first moment zero. Thus $H(z)=\int (x-z)_+\,d\eta(x)$ is nonzero, Lipschitz and supported inside $I$. Both signs of small $\epsilon$ are feasible. The second-order coefficient in $J$ is
+\[
+        \int H^2s^3\,dK-D\int H^2s^4\,dz .
+\]
+Indeed the first-order change of $s$ is $-Hs^2$, its second-order coefficient is $H^2s^3$, and no two points of the perturbation band can interact in the shift. These expansions hold also for the derivatives in the integrals, by the positive lower bound on $y$ and bounded slopes. Integrating twice in the sense of measures,
+\[
+ \int H^2s^3\,dK=\int M\,d(H^2/y)''
+ =\int M\,\frac{2(yH'-Hy')^2}{y^3}\,dz\le0.
+\]
+The omitted terms $2H\,d\eta/y-H^2\,d\nu/y^2$ vanish against $M$. The strictly negative second-order coefficient is a contradiction.
+
+Since $g^5<.64$, four intervals of ratio strictly below $1/g$ cover $[.64,g]$. Thus the support consists of at most eight atoms. For three atoms with endpoint ratio exactly $1/g$ the same proof uses the atoms themselves: $H$ vanishes at both endpoints, so again there is no shifted cross term. Each inverse-affine segment is one linear revenue segment as on page 4, proving Section 25.
+\newpage
+\hd{Global optimality on the three-triangle class}
+\sect{30. A sharp result for a restricted adversary}
+\textbf{Theorem.} With the same unrestricted mechanism class, the minimax value when the adversary is restricted to revenue curves which are nonnegative combinations of at most three triangles (and arbitrary rescalings) is exactly $\rho_0$. The candidate auction attains it.
+
+\textbf{Upper bound without leaving the subclass.} Apply Section 8's averaging to the rescalings of $F_0$ itself, taking the Helly subsequence also convergent at ratio 1. This handles its only positive-probability ratio tie. Write $l=A(1-)$, $h=A(1+)$, $d=A(1)$. Then $l+h\le1$ and $l\le d\le\min(h,1/2)$. At a tie the mass of thresholds equal to 1 allowed to win is $d-l$; the lower thresholds already win. Raising that mass to $\min(h,1/2)-l$ can only increase payments, by the critical-price formula.
+
+In the opposite-quantile pairing, the mass of threshold 1 paired with itself is $(2h-1)_+$, since its quantile interval is $(l,h)$ up to endpoints. Use half ties on this part and full ties on the rest of the threshold-1 mass. This realizes the upper tie allowance above. The self-pairs have revenue $K_1$; a threshold 1 paired with $s>1$ satisfies the same bound by taking $t\uparrow1$ with $s\ge 1/t$ on page 6. The discount limit wins full ties and does not change any other expected payment. All other pairs already have the bound. Thus no scale of a smoothed law is required as an adverse instance here.
+
+Choose a revenue-maximizing quantile at a knot, or at 1. The latter case is already covered. Finite mean excludes a positive left intercept. Below the monopoly price straighten as in Section 3. The first linear revenue segment out of the origin corresponds to a top atom, and below that atom, each successive linear segment corresponds to an affine reciprocal $y$: on $R(u)=d u+e$, $e>0$, one has $y(z)=q(1-dz)/e$. At most two further segments precede the monopoly knot, so $y$ has at most one interior kink.
+
+Suppose the bound fails. Minimize $F+J$ on the subclass of profiles from Section 25 with at most one interior kink. The same compactness argument works: along a subsequence the kink locations converge, leaving the limiting reciprocal affine on either side of the limit inside the positive support. Straightening the top preserves the subclass since there was either no kink there or one kink replaced by a corner at $g$.
+
+Sections 26--28 apply unchanged. Truncation only removes pieces, and dilation never adds them. In the threshold projection, if the original kink lies inside or at the end of the lower band, use the right supporting slope at $t$; this removes that kink. If it lies above $t$, either support is identical and no corner is created. Thus any kink lies strictly above $t=\ell/g$. A kink at $g$ is also impossible. Varying the two positive slope weights gives $M(g)=M(1)=0$ with $M$ of Section 29. Varying the location gives $M'(g)=0$, since $dK$ has no atom there ($t<g$ in this case). This last variation follows also by approximating the location difference quotient by its limiting step function in the first variation: the transition strip has length $O(|\epsilon|)$, and the quadratic shifted remainder is $O(\epsilon^2)$ by the uniform and total-variation bounds on the profile change. But $M''>0$ above $g$, a contradiction.
+
+We are left with either $s=T_b$ truncated at $\ell$, or exactly the shape of Section 6, now anywhere in the localized parameter range. The rest of the proof excludes both possibilities for a violating minimizer.
+
+\newpage
+\hd{A smooth objective with a bounded shape parameter}
+\sect{31. Remove the unbounded slope}
+Write $a$ for the one kink, $p>b$ for the lower slope magnitude and $k=1-g$. Below $a$ put $s=L$ until the cutoff $\ell$ and above it put $s=T_b$, as on page 4. Use variables $(q,C,a,x,X)$ where
+\[
+ n=T_b(a),\ N=T_b(a/g),\quad x=m/n,\ m=L(t),\quad X=tp m^2 .
+\]
+The cutoff is free with $\lambda<\ell<ga$. Varying just $\ell$ yields $X=B_R(\ell)-DL(\ell)$ as on page 9. Since $.64<t<a<g$, $0<x<1$, and $q,C$ satisfy Section 25, $1<X<2$. Conversely, for the smooth objective use
+\[
+ t=\frac{a}{1+x(1-x)n/X},\quad \ell=gt,\quad p=\frac{X}{tm^2},\]
+\[
+ u=L(\ell)=\frac{m^2}{m+kX},\quad
+ l=L(ga)=\frac{m^2}{xm+k[X+x(1-x)n]}.
+\]
+These formulas follow from $1/m-1/n=p(a-t)$. Every variable can vary freely near a violating minimum, where the cutoff equation holds; that equation is \emph{not} imposed when differentiating in these coordinates.
+
+\sect{32. The exact surplus}
+Let $\beta(v)=f(v-1)$ using the integral weight on page 5. Abbreviate $[P,Q]_v=(1-\beta(v))P+\beta(v)Q$, $r_z=1+(rz-1)q$, $e=g+kq$. The objective $F+J$ equals
+\begin{align*}
+ \mathcal H &= \mathcal T + I - D(a-\ell)u n - J_1-J_2,\\
+ \mathcal T&= F+\frac{(1-a)r(1-q)}{r_a r_1}[n,1]_{n r_a/r_1}-D(1-a)n
+       +\frac{kq}{e}[g C,1]_{C g/e}
+       -(1-N)[a n,g C]_{n/(C N)},\\
+ I&=\frac{(a-\ell)r(1-q)}{r_a r_\ell}[u,n]_{u r_\ell/(n r_a)},\\
+ J_1&=g(n-m)[tu,a l]_{u/(xl)},\qquad
+ J_2=(N-n)[g a l,a n]_{lN/n^2}.
+\end{align*}
+Apply Section 7, splitting at $a,g$ for the ordinary integrals and at $a,a/g$ for the shifted loss. Here $\mathcal T$ alone equals $F+J$ for $T_b$ truncated at $a$. The code computes the first loss weight via $\beta(v)=1-\beta(1/v)$.
+
+\newpage
+\hd{Proving the three-triangle guarantee}
+\sect{33. Two compact checks}
+First, $\mathcal T>.0015$ on the localized $(q,C)$ rectangle with $.58\le a\le g$, including the no-kink case since $.64g>.58$. For a kink with $x\le1/512$, set $\eta=(1/512)^2/k$. Then $u,l\le\eta n^2$ and $lN/n^2\le\eta$. Since all endpoint values are at most 1 and $I\ge0$, the loss relative to $\mathcal T$ is at most $(D+2)\eta+\beta(\eta)<.0005$.
+
+Second, for $.64\le a\le g$, $1/512\le x\le1$, $1\le X\le2$ and the same $(q,C)$ rectangle, rule out a negative stationary minimum satisfying Section 31. The code contracts $X$ by intersecting it with $B_R(gt)-Du$ six times. Discard boxes inconsistent with $t>.64$ or $X>tbm^2$. This operation is only a bounding test, not a numerical solution of the cutoff equation.
+
+\textbf{Interval decisions.} For either objective $H$ on a box $B$ with midpoint $c$ and $\Delta=B-c$, use natural interval evaluation or the mean-value enclosure $H(c)+\nabla H(B)\cdot\Delta$. Only for the second check, require every component in both gradient enclosures
+\[
+       \nabla H(B),\qquad \nabla H(c)+\nabla^2H(B)\Delta
+\]
+to include zero. Also use the enclosure $H(c)-\frac12\Delta^\top\nabla^2H(B)\Delta$ for a stationary value, by Taylor expansion \emph{from} a putative stationary point toward $c$. The diagonal multiplier is harmlessly widened to $[0,\frac12]$ in the code. All derivatives are with respect to independent coordinates on the formula of page 21, which is smooth on each test box even where it extends past the feasible profiles.
+
+\textbf{The root box.} At the Section 6 root expressed in the new coordinates, $\mathcal H=0$ and $\nabla\mathcal H=0$ by the ratio equality and stationarity. Write $d=(.01,.1,.05,.25,.1)$. The Arb companion certifies positive definiteness of the Hessian throughout the centered box of radii $d/8192$. Hence this entire box has $\mathcal H\ge0$. The C++ test uses the strictly smaller radius $.000121\,d$ measured from printed centers checked to within $10^{-15}$; this leaves ample room for roundoff. All unaccepted boxes are bisected in one of the first four coordinates ($q,C,a$ for $\mathcal T$).
+
+\textbf{Logical scope.} We have ruled out any violating \emph{minimum} for this subclass, so attainment excludes any violation by any member. The three-triangle guarantee does not logically extend to their mixtures: revenue involves two i.i.d.\ draws and is not linear in a mixture of laws or revenue curves.
+
+\newpage
+\hd{Certificate details and remaining gap}
+\sect{34. Arithmetic and reproduction}
+The file \texttt{single.cpp} uses interval arithmetic and propagation of first and second derivatives. Compile with binary64, round-to-nearest, no reassociation or fused operations, assertions enabled. After each basic endpoint operation the implementation widens its result $v$ by $2^{-51}|v|+10^{-300}$ in the required direction, exceeding roundoff even allowing for the widening operation's own rounding. Endpoint magnitudes are asserted below $10^{125}$; explicit reciprocals require strictly positive denominator enclosures. The decimal parameters are widened in the same way and checked against the isolated root in the Arb companion.
+
+\textbf{Integration weights.} Evaluate $\beta,\beta',\beta''$ at each end of a positive argument interval by monotonicity. For $|v-1|<1/4$ truncate the three series of Section 7 after degree 28, with tails at most $(1/4)^{29}/(1-1/4)<10^{-17}$. Else use the closed forms there. For the logarithm write $v=2^j m$, $1\le m<2$ by exact binary exponent extraction. Set $x=(m-1)/(m+1)$ and use
+\[
+ \log v=j\log 2+2x\sum_{i=0}^{17}\frac{x^{2i}}{2i+1}+\epsilon,
+ \quad |\epsilon|\le\frac{2(1/3)^{37}}{37(1-1/9)}<10^{-18}.
+\]
+\textbf{Baseline.} Put $A_0=qF$. Evaluate $A_0,A_0',A_0''$ at $q$ endpoints using Section 16 through degree 62 in $1-q$. For the tails after $k=0,1,2$ derivatives, bound absolute coefficient factors before differentiation by the sum of the two geometric factors, with successive powers controlled by $(1-q)(r-1)/r<.49$ and $(1-q)(1-g)<.08$. For example use $\sum_{j\ge63} j^k(.49^{j-1}+.08^{j-1})/.86^k$, below $2\cdot10^{-17},10^{-15},10^{-13}$ respectively. Section 28 gives bounds on $F,F'$. Since $A_0''$ decreases by the same series, use endpoint bounds in $F''=(A_0''-2F')/q$.
+
+\begin{verbatim}
+python3 single_hessian.py
+g++ -std=c++20 -O3 -ffp-contract=off single.cpp -o single
+./single
+\end{verbatim}
+The two searches visit 37,855 and 141,147 nodes respectively. The root-box test handles six leaves. This and the earlier reductions are computer-assisted proofs subject to independent review, not formal verification.
+
+\textbf{Remaining question.} Sections 25 and 30 leave precisely the possibility of a violating witness with two to eight interior reciprocal knots, i.e.\ four to ten triangle components. We now exclude those witnesses.
+\newpage
+\hd{Three identities at the last knot}
+\sect{35. The shape of any remaining counterexample}
+Suppose a global negative minimum exists for $M_0$ as in Section 25. By Sections 30--34 it has at least two interior knots. Let $a$ denote the last knot. Set
+\[
+ E=F+J<0,\quad T=T_b,\quad k=1-g,\quad
+ K=ga,\quad L=gK,\quad v=T(a),\quad N=T(a/g).
+\]
+On $[a,1]$ we have $s=T$. Let $\mathcal T$ denote $F+J$ at $T$ truncated below $a$, as in Section 32 with $n=v$. Write
+\[
+ I=\int_g^1 BT,\quad J_a=\int_a^g B_R T,\quad X=\int_\ell^g B_R s,\quad
+ \kappa(z)=\frac{B_R(z)}{Q_*(z)}
+\]
+using Section 28's $Q_*=-\partial_q B_R$ and $f=F'(q)+\partial_q I$. All ordinary integrals use $dz$ unless otherwise indicated.
+
+\textbf{1. Dilation and mass.} Both signs of dilation in Section 27 are feasible: continue the last reciprocal line a short distance to the right of 1. Then $s_\tau$ remains in the class for $\tau$ close to 1. There is no mass at or below $1/r$. Thus $f=\int_\ell^g Q_*s$ and Section 28 gives
+\[
+ E=F+I-d_0+\frac{b+q}{1+2b}X,\qquad
+ d_0=\frac{D+gbC-gCB_R(g)+(1+b)C(1-C)\partial_C I-q(1-q)f}{1+2b}.
+\]
+In particular $X<X_{\max}=(d_0-F-I)(1+2b)/(b+q)$. Since $\kappa$ decreases,
+\[
+ n_a=f+\partial_q J_a\ge0,\qquad J_a+\kappa(a)n_a\le X\le J_a+\kappa(.58)n_a.
+\]
+
+\textbf{2. The cost before a knot.} Write $d\mathcal K$ for Section 29's $dK$, to distinguish it from the location $K$. At every knot $P$ we have $M(P)=M'(P)=0$, since $t<P<g$. Consequently $\int_\ell^P s^j d\mathcal K=0$ for $j=1,2$: the $j=2$ assertion follows from $M'$, and the $j=1$ assertion uses $s=s^2 y$, piecewise affine $y$, and the two vanishing moments on each successive segment. If $E_P$ is the cost $F+J$ after deleting below $P$, integrating the $j=1$ equation by parts gives
+\[
+ E=E_P+D\int_\ell^P s^2 +g\int_t^P z s(gz)\,ds(z)-gP s(gP)s(P).
+\]
+In particular $\mathcal T+D\int_K^a s^2\le K s(K)v$. This uses $K>\ell$, since $a>t$.
+\newpage
+\hd{Two shifted moments and a smaller search region}
+\sect{36. Accounting for the penultimate band}
+For any profile $U$ on $[K,a]$, write
+\[
+ W_j(U)=K U(K)v^j+\int_K^a zU(z)\,d[T(z/g)^j],\qquad j=1,2.
+\]
+The differential in the last expression is with respect to $z$.
+
+\textbf{3. Terminal moments.} We claim
+\begin{align*}
+ W_1(s)&=J_a-2\mathcal L+2d_0+\frac{1-2q}{1+2b}X,\qquad
+             \mathcal L=F+I+J_a-\mathcal T,\\
+ W_2(s)&=W_1(s)-Z,\qquad Z=C(1-C)\partial_C\mathcal T.
+\end{align*}
+First, $\int s\,d\mathcal K=2J-X-I+gC$ by parts. This equals $\int s^2\,d\mathcal K$: on $[a,1]$ their difference integrates to $b\int_a^1(1-z)s^2d\mathcal K=0$ using $M(1)=0$ and Section 35. Here $M(1)=0$ follows by varying $b>0$ both ways while fixing the knot masses. Below $a$ both integrals vanish.
+
+Compare to the truncated $T$ law of cost $\mathcal T$. On $[a,1]$, replacing truncated by actual changes $d\mathcal K$ only through $d[gz s(gz)]$, by the differential of $gz s(gz)\mathbf1_{z<a/g}$. Thus the actual $j$th moment on $[a,1]$ equals its truncated counterpart minus $W_j(s)$, by parts including the boundary at $a$. The truncated first moment is $2(\mathcal T-F)-J_a-I+gC$; its second minus its first is $b\,\partial_b\mathcal T=-Z$ by first variation with fixed cutoff. This proves both claims.
+
+\textbf{Box reduction.} Write $M_j=W_j(T)$. Since $s\le T$ and $s/T$ is nondecreasing by Section 10 applied to the final supporting line,
+\[
+  \mathcal T\le W_1(s)\le M_1,\qquad
+  0\le W_2(s)-v W_1(s)\le M_2-v M_1,\qquad M_1 W_2(s)\ge M_2 W_1(s).
+\]
+For the last inequality use nonnegative covariance of $s/T$ and the ratio of second to first weights ($v$ at the atom $K$, $2T(z/g)$ thereafter). The first inequality uses Section 35. Testing these affine inequalities on the allowed interval for $X$, discarding only impossible boxes, \texttt{local2.cpp} reduces the search to
+\[
+ .108\le q\le .121,\qquad .32\le C\le .46,\qquad .80\le a\le .90.
+\]
+\newpage
+\hd{The location of the previous knot}
+\sect{37. Why a smooth peak cannot occur}
+Let $B_0$ be the penultimate knot. We need the implication
+\[
+ B_0>K\quad\Longrightarrow\quad\text{there is a knot }P\in(g B_0,K).
+\]
+There is then just one such knot and none else in $(P,B_0)$ by Section 29. In particular $t<K$ in both cases, since $B_0\le K$ already implies $t<K$.
+
+Suppose $B_0>K$ and there is no such $P$. There is also no knot in $[K,B_0)$, since that would give three knots with $B_0,a$ in $[K,a]$. Thus $y$ is affine throughout $[gB_0,B_0]$. On $(B_0,a)$ the density of $d\mathcal K$ is smooth, given by
+\[
+ R=B_R-2Ds+G-H,\quad G=(gz s(gz))',\qquad H=(z/g)b T(z/g)^2.
+\]
+Its one-sided endpoint limits are nonpositive, since $M$ has maxima there and $M''=s^2 R$ inside. It integrates to zero against $s^2$ and is not identically zero: $B_R$ has a pole on the negative axis, whereas the other rational terms have only positive poles. At a positive interior maximum $z$, set
+\[
+ Y=s(z),\ h=s(gz),\ p=-y'(z),\ c=-y'(gz),\ e=1/(gzch),\quad j=(z/g)bT(z/g).
+\]
+Then $G=gh(1+1/e)$. With $d=qr z/[1+(rz-1)q]$, put $U=H(1+2j)+2B_Rd$, $V=H(4j+6j^2)-6B_Rd^2$. Derivative tests, using $zG'=2G/e$ and $z^2G''=6G/e^2$, give
+\[
+ S=2G-Ue=2DzpY^2 e\ge0,\qquad O=6G-Ve^2\le S^2/(D Y).
+\]
+The secant inequality $1/h-1/Y\ge kzp$ implies
+\[
+ kG S\le 2D Y[gY(1+e)-Ge],\qquad
+ O>0\ \Longrightarrow\ kDG O^2\le 2g(1+e) S^3.
+\]
+Also $Y\le\min(T(z),(B_R+G-H)/(2D))$, $h\le T(gz)$ and $B_0\le z_*=\min(z,gz(1+e))$ by positivity of the affine reciprocal up to $B_0$. Hence $H(z_*)\ge B_R(z_*)-2DT(z_*)$ by the left endpoint condition.
+
+These require $e<1$: otherwise $G\le 2g$ while $H\ge B_R(.90)-2DT(.90)>1.2$, $j>2$ and $S<0$. Also $G<1024$, else $e<.001$, $U<2000$, $S>2045$ and the secant inequality fails. The interval test \texttt{bpeak.cpp} excludes the remaining box $(C,z,e,G)$ for all $.108\le q\le .121$, proving the implication.
+\newpage
+\hd{Project the last full band onto one reciprocal chord}
+\sect{38. A boundary term, rather than an uncontrolled cross term}
+Let $u=s(K)$, $x=u/v$, $p_0=(1/u-1/v)/(a-K)$, and define
+\[
+ V(z)=\frac{1}{1/u+p_0(K-z)}\qquad(z\le a),\quad
+ \delta=(s-V)\mathbf1_{[K,a]},\quad \widehat s=s-\delta.
+\]
+By convexity of $y$, $s\ge V$ on $[K,a]$, $s\le V$ below $K$, and $p_0\ge b$. In particular $0<x<1$. By Section 35 and $\mathcal T>.0015$, $x>.0015$. The comparison profile $\widehat s$ leaves $[0,K]$ unchanged. If $B_0\le K$ then $\delta=0$. Otherwise use $P$ from Section 37. Write $s=W$ on $[P,B_0]$ and $s=Y$ on $[B_0,a]$, with reciprocal slopes $-c,-p$ respectively, so $c>p_0>p$.
+
+There is no shifted self-interaction of $\delta$ since it vanishes at the endpoints of a band of ratio $1/g$. Expanding the quadratic functional exactly,
+\[
+ E=F+J(\widehat s)+D\int_K^a\delta^2+\int_K^a\delta\,d\mathcal K .
+\]
+Use $\int \delta\,d\mathcal K=\int M\,d(\delta/s^2)''$ via zero extension of the test function. On each of the two pieces this function is $y-y^2/(1/V)$, concave since the square divided by a positive affine function is convex. Its corner terms at $B_0,a$ vanish against $M$. At $K$ its derivative jumps by $c-p_0$. Consequently
+\[
+ \int_K^a\delta\,d\mathcal K\ \ge\ (c-p_0)M(K)
+ \ \ge - (c-p_0)\int_P^K(K-z)W(z)^2
+       \big[H_Y(z)-B_R(z)+2D W(z)\big]\,dz,
+\]
+where $H_Y(z)=(z/g)pY(z/g)^2$. Indeed $M(P)=M'(P)=0$, $z/g\in[B_0,a]$ there, and $d[gz s(gz)]$ is positive.
+
+\textbf{Accounting device.} We will charge this loss against the excess cost of $\widehat s$ over the chord $V$ in the \emph{previous} band $[L,K]$. This is what makes the location $P>gB_0$ important: it produces one affine formula $Y$ throughout the shifted loss interval.
+\newpage
+\hd{A bound in four variables}
+\sect{39. Charge the prefix and the preceding band}
+Put $h=s(L)$ and $m=s(t)$, using $t<K$ so $\ell<L$. Set
+\[
+ H_V(z)=(z/g)p_0 V(z/g)^2,\quad R(z)=B_R(z)-D V(z)-H_V(z)
+      \qquad(L\le z\le K).
+\]
+This is strictly decreasing. Write $\zeta$ for its zero clipped to $[L,K]$ (left if nonpositive throughout). Put $R_+=\int_L^\zeta R$ and
+\[
+ E_0=\mathcal T+\int_K^a (B_R-H-D V)V+\int_\zeta^K R V ,
+\]
+where $H(z)=(z/g)bT(z/g)^2$. This is the cost of $V$ from $\zeta$ to $a$, followed by $T$, zero below $\zeta$. Thus $E_0\ge0$ by Section 30: its straightened law has at most three triangles and $\zeta>1/r$ gives equality in Section 5.
+
+\textbf{Below $L$.} Take $h\le\bar h\le1$, $a_0=B_R(L)-D\bar h$. In $F+J(\widehat s)$ the contribution from below $L$, assigning the negative shift to its smaller argument, is $-g\int_t^K s(gz)\,dU(z)$ with
+\[
+ U(z)=\int_t^z v\,ds(v)-\int_t^z[B_R(gv)-Ds(gv)]\,dv\ \ge0.
+\]
+For this last sign use Section 26's nonnegative weighted prefixes and divide by $s(gv)$ by parts. As the projected profile is unchanged through $K$, this applies without assuming optimality of $\widehat s$. Hence the contribution is at least $-ghU(K)\ge-gh[K(u-m)-(K-t)a_0]$.
+
+\textbf{From $L$ to $K$.} The density is $Rs+D(V-s)s$. Reserve $hR$ on $[L,\zeta]$, $VR$ on $[\zeta,K]$, and the additional amount
+\[
+ \mathcal D(t,m)=\int_\zeta^{\max(t,\zeta)} (-R)(V-m)_+ .
+\]
+These are lower bounds because $h\le s\le V$ there and $s\le m$ through $t$. If $B_0>K$, the interval $[P,K]$ is disjoint from that additional charge since $P>t$. On it the remaining excess is at least
+\[
+        (V-W)\big[(H_V-B_R+D V)_++D W\big].
+\]
+All other remaining excess in this band is nonnegative. From $K$ up the cost is exactly the corresponding portion already counted in $E_0$.
+\newpage
+\hd{A dimensionless error integral}
+\sect{40. Why the loss disappears near the candidate}
+On $[P,K]$ use $V-W=(c-p_0)(K-z)WV$, $V\ge W$, and $(r)_+\ge r$. Subtracting Section 39's excess from Section 38's loss leaves at most
+\[
+          (c-p_0)\int_P^K(K-z) W^2(H_Y-H_V)\,dz .
+\]
+Write $\eta=(a-B_0)/(a-K)$, $d=1-p/p_0$, $y_*=xd\eta/(1-\eta)$, $c_*=1-d$; then $c-p_0=p_0d\eta/(1-\eta)$. Use variables $j=(K-z)/(g(a-K))$ and $\tau=(1-x)j/x$. By Section 37, $j\le\eta$. Directly,
+\[
+ V(z/g)=\frac{u}{x(1+\tau)},\quad
+ Y(z/g)=\frac{u}{x(1+c_*\tau)},\quad
+ W(z)=\frac{u}{1+g(x+y_*)\tau}.
+\]
+Thus the displayed loss is $av^2g^2x d y_*$ times an integral from $0$ up to at most $T_*=(1-x)y_* / [x(xd+y_*)]$. Its integrand is
+\[
+ \left(1-\frac{k x\tau}{1-x}\right)
+ \frac{\tau(c_*\tau^2-1)}
+ {(1+\tau)^2(1+c_*\tau)^2(1+A_*\tau)^2},\qquad A_*=g(x+y_*).
+\]
+The signed factor crosses once from negative to positive. The first factor decreases from 1 and stays positive, so replacing it throughout by its value at the crossing gives an upper bound if the crossing is reached. Thus the positive part of the integral without this first factor bounds the loss, also when the crossing is not reached. Increasing the upper limit up to $T_*$ only increases this positive part. Reducing $A_*$ to $\widetilde A$ multiplies the integrand by $[(1+A_*\tau)/(1+\widetilde A\tau)]^2$, increasing and at least 1. Bounding it below before the crossing and above afterwards by its value there shows the positive part cannot decrease.
+
+\textbf{Small and large parameters.} Write $f_c(\tau)=\tau/[(1+\tau)(1+c\tau)]$; the remaining integrand is $-\tau f_{c_*}'(\tau)/(1+A_*\tau)^2$. For $A_*\ge\sqrt{c_*}$ its integral to infinity is nonpositive. Indeed the involution $\tau\mapsto 1/(c_*\tau)$ preserves $f_{c_*}$, pairing equal and opposite increments on the two branches. The weight $\tau/(1+A_*\tau)^2$ is no smaller on the first branch by the displayed condition on $A_*$. Thus only $y_*<1.1$ needs testing. For $x\le .04$ use $-\tau f_c'(\tau)\le c\tau/(1+c\tau)^2\le1/4$ instead. The loss divided by $av^2$ is then at most $g^2 x d y_*/(4A_*)\le gx/4<.01$.
+\newpage
+\hd{Enclosing the chord error}
+\sect{41. A zero bound and five small finite checks}
+For $x\ge .27$ reduce $A_*$ to $.27g$ and increase $T_*$ to $.73/.27$. Let $w_*(\tau)=\tau/(1+.27g\tau)^2$, increasing throughout that interval. For $0<c\le1$ the ratio $f_c/f_1$ is nondecreasing. By parts,
+\[
+ -\int_0^T w_* f_c'\le \frac{f_c(T)}{f_1(T)}
+      \left(-w_*(T)f_1(T)+\int_0^T w_*' f_1\right)
+ \qquad (T=.73/.27).
+\]
+For $c=1$ the integral on the left is in $[-.00140,-.00113]$. Thus the excess entirely pays for the boundary term on this range, which includes the stationary point.
+
+\textbf{Arithmetic.} The file \texttt{pen.cpp} uses $u'=\tau/(1+\tau)$, giving the integral
+\[
+ \int_0^{T/(1+T)}
+ \frac{u'(1-u')[(1-d)(u')^2-(1-u')^2]}
+ {(1-d u')^2[1-(1-A_*)u']^2}\,du'.
+\]
+For $c=1$ above use $d=0$ and 4096 equal cells. For $.04\le x\le .27$, $0\le d\le1$, $0\le y_*\le1.1$, use intervals and bisection. On each box use the lower endpoint of $x,y_*$ for $A_*$, and the lower endpoints of $x,d$ and upper endpoint of $y_*$ for $T_*$, by monotonicity. Bound the integral by the weighted sum of full cell ranges, trying 16 through 1024 cells. Including the prefactor $g^2 x d y_*$, the whole error divided by $a v^2$ is at most $\pi(x)$ below. The five middle ranges required 511 total search nodes.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$x$ from&0&.04&.10&.15&.20&.24&.27\\
+to&.04&.10&.15&.20&.24&.27&1\\
+$\pi(x)$&.01&.008&.004&.0015&.0005&.0001&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Either bound is valid on shared endpoints. Combining Sections 38--41, including the simpler $\delta=0$ case, yields
+\[
+ \boxed{ E\ge E_0-a v^2\pi(x)+D\int_K^a\delta^2
+             - h[\mathcal P(t)-g K m]+\mathcal D(t,m) }
+\]
+where $\mathcal P(t)=g[Ku-(K-t)a_0]-R_+$. It remains to check a four-dimensional inequality with the two prefix scalars $t,m$ eliminated by one-dimensional bounds.
+\newpage
+\hd{Using the two moment identities}
+\sect{42. A lower bound on the chord gap and upper bound on $h$}
+We detail the final test to make explicit that the search is over all regular laws, not a grid of guessed shapes. Define
+\[
+ I_V=\int_K^a B_R V,\quad n=f+\partial_q(J_a+I_V),\quad
+ X'=X-J_a-I_V .
+\]
+By nonnegativity of $s$ on $[\ell,K]$ and $\delta$ on $[K,a]$, $n\ge0$ and
+\[
+ n\kappa(a)\le X'\le \min\{n\kappa(.58),X_{\max}-J_a-I_V\}.
+\]
+Indeed $X'=\int_\ell^K B_R s+\int_K^a B_R\delta$ and $n$ uses the same two integrals with $Q_*$ replacing $B_R$. Further, the knot inequality in Section 35 requires
+\[
+ \mathcal T + D(a-K)u v \le K u v
+\]
+since the integral of $V^2$ over $[K,a]$ is $(a-K)uv$.
+
+\textbf{Excess over the chord.} Let $m_j=W_j(V)$ from Section 36. Put
+\[
+ \Delta=W_1(s)-m_1=\int_K^a H\delta\ge0,\qquad
+ Z'=m_1-m_2-Z=\int_K^a(2T(z/g)-1)H(z)\delta(z)\,dz.
+\]
+Bound $\Delta$ from the affine formula in Section 36 with the interval on $X'$ above. Require $Z'\in[2v-1,2N-1]\Delta$. A positive $Z'$ implies $\Delta\ge Z'/(2N-1)$; a negative $Z'$ implies $\Delta\ge -Z'/(1-2v)$. Contradictory signs rule the box out. Thus, using Cauchy--Schwarz and $\int H\le a(N-v)$,
+\[
+ \int_K^a\delta^2\ge\frac{\Delta^2}{H(a)\,a(N-v)},\qquad
+ \int_\ell^K B_R s\le X'-\frac{B_R(a)}{H(a)}\Delta .
+\]
+\textbf{Prefix bound.} Divide the last upper bound by $(K-L)B_R(K)$ to obtain $\bar s$, an upper bound on the mean of $s$ over $[L,K]$. Thus $h\le\min(V(L),\bar s)$. Also convexity bounds $1/s$ above by the chord from $1/h$ to $1/u$, so Jensen's inequality implies $\bar s\ge 2hu/(h+u)$. If $\bar s<u$ this gives $h\le\bar s u/(2u-\bar s)$, a bound decreasing in $u$. Use the minimum of these upper bounds for $\bar h$ in Section 39.
+\newpage
+\hd{Controlling the moving cutoff}
+\sect{43. Eliminating $t$ and $m$}
+We bound the possible loss $h[\mathcal P(t)-gKm]-\mathcal D(t,m)$ above, allowing zero whenever convenient. If $t\le L$ use $\bar h\pos{\mathcal P(L)}$. For $t\ge L$, Section 26 gives a first affine reciprocal segment through $t$. Its left cutoff can move freely near $\ell$, since $\ell>1/r$ and $t$ lies strictly before the first knot. As in Section 31, writing $p_1$ for the initial slope magnitude,
+\[
+ X_1=tp_1 m^2=B_R(\ell)-Ds(\ell)\ge a_0,\qquad
+ h=\frac{m^2}{m+X_1(1-L/t)}\le\frac{m^2}{m+d(t)},\quad d(t)=a_0(1-L/t).
+\]
+For fixed $h$ the implied lower bound $m\ge (h+\sqrt{h^2+4h\,d(t)})/2$ is concave in $t$. Thus for $L\le t\le\zeta$ the loss with this lower bound substituted is convex in $t$, so the endpoints suffice.
+
+For $t=\zeta$ and for each cell of an equal subdivision of $[\zeta,K]$ let $Q$ bound $\pos{\mathcal P(t)}$ from above at its right endpoint, $d$ bound $d(t)$ from below at its left, and $c$ bound $gK$ from below. For $d>0$ the first term of the loss is bounded by
+\[
+ \psi(m)=\min\{\bar h,m^2/(m+d)\}(Q-cm),\qquad 0\le m\le Q/c .
+\]
+Larger $m$ cannot give a positive loss. This function increases then decreases. Its maximizer is the lesser of the nonnegative solutions of
+\[
+ m^2=\bar h(m+d),\qquad 2c m^2+(3cd-Q)m-2Qd=0.
+\]
+Thus on a subinterval clip this maximizer to that subinterval. For very small $d$ one may simply bound by $\bar h Q$.
+
+\textbf{Subtract the deficit.} For cells beyond the first, subdivide $[0,Q/c]$ into 12 equal bins. Let $m_+$ be a bin's right endpoint. Over the interval from $\zeta$ to the cell's left endpoint take six equal subintervals of width $w'$, with left endpoints $z_j$. A lower bound for $\mathcal D$ is
+\[
+ \left[\sum_{j=1}^{5} w'(-R(z_j))_+\big(V(z_j)-m_+\big)\right]_+ .
+\]
+Here $z_0=\zeta$ is omitted. Both factors of the original positive-part integrand increase. The single outer positive part only weakens this left sum. Subtract from each bin's upper bound, then maximize.
+\newpage
+\hd{Reproduction of the last four tests}
+\sect{44. Numerical identities and interval details}
+For $M_j=W_j(T)$ or $m_j=W_j(V)$ set $u'=T(K)$ or $u'=u$, respectively. Let $\tau=u'N/v^2$, $d=N-v$, $G=av-Ku'$. Under the variable $(T(z/g)-v)/d$, $zU(z)$ becomes a fractional linear interpolation between $K u'$ and $av$. Thus Section 7 gives
+\begin{align*}
+ W_1(U)&=K u' v +d[K u'+\beta(\tau)G],\\
+ W_2(U)&=K u' v^2+d[(v+N)K u'+2G(v\beta(\tau)+d\beta_2(\tau))],\\
+ \beta_2(\tau)&=\int_0^1\frac{\tau t^2}{1+(\tau-1)t}\,dt
+ =\frac{\tau/2-\beta(\tau)}{\tau-1}.
+\end{align*}
+For $U=T$ use $\tau=1+b(1+b)a k^2 T(K)N/g>1$. Otherwise for $|\tau-1|\le1/8$ use $\beta_2=1/2-\sum_{j\ge0}(1-\tau)^j/[(j+2)(j+3)]$, through degree 20, error $<10^{-18}$. Its derivative lies between zero and $1/(12\min(1,\tau)^2)$. Only first derivatives of $\beta_2$ are used.
+
+\textbf{The moving zero.} Write $\zeta=K(g+k\theta)$. On each $(q,C,a,x)$ box bracket $\theta$ by 12 bisections for each end using monotonicity of $R$. Compute $E_0$ as in Section 32 with $\ell=\zeta$, $t=\zeta/g$, $n=v$, $m=V(\zeta/g)$, $u$ there replaced by $V(\zeta)$ and $l$ there replaced by $u$. In the mean-value enclosure take first derivatives in $(q,C,a,x)$ with $\theta$ held fixed, uniformly over its bracket. At the midpoint of those four variables correct from the midpoint of the $\theta$ bracket by using $\partial_\theta E_0=-KkV(\zeta)R(\zeta)$. For $R_+$ integrate only to the lower bracket limit (and allow zero). Use Section 7 for each integral; in particular
+\[
+ \int_L^z H_V=(V(z/g)-u)[L,z]_{V(z/g)/u}.
+\]
+
+\textbf{Intervals.} Sections 36 and 42--43 use Section 34 arithmetic with centered first-derivative enclosures as in Section 33. Whenever a partial derivative is itself an input to a bound, its derivatives come from second derivatives of the original function. The square root uses the correctly rounded IEEE operation and the same outward widening. Cell counts for Section 43 are 7, 18, 50 or 120, with bisection of input boxes whenever the chosen test is inconclusive.
+\newpage
+\hd{Closing the argument}
+\sect{45. Terminal result and interpretation}
+The file \texttt{band.cpp} starts with Section 36's $(q,C,a)$ ranges and $.0015\le x\le1$. It rejects impossible boxes using Sections 35 and 42 or proves that the right side on page 30 is nonnegative. When $\pi(x)=0$ and the loss on page 32 is nonpositive, no strict lower enclosure of $E_0$ is necessary: the separate three-triangle theorem handles even exact equality.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+File & Nodes & Max depth & Certified test\\
+\midrule
+\texttt{local2.cpp} &105,261 &29 &Terminal localization\\
+\texttt{bpeak.cpp} &431,973 &43 &No smooth maximum\\
+\texttt{pen.cpp} &511 &11 &Five chord-error intervals\\
+\texttt{band.cpp} &1,753,193 &35 &Final four-variable bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four tests replay as follows, after the earlier checks. OpenMP is optional and used only to split the independent subtrees of the final test.
+\begin{verbatim}
+for f in local2 bpeak pen band; do
+  g++ -std=c++20 -O3 -ffp-contract=off -fopenmp "$f.cpp" -o "$f"
+  OMP_NUM_THREADS=4 ./"$f"
+done
+\end{verbatim}
+Thus $E<0$ at a global minimizer is impossible. Sections 3, 5 and 25 give $\REV(M_0,F)\ge \rho_0\OPT(F)$ for every law in the stated class. Section 8 gives the reverse minimax inequality for every allowed mechanism. With the implicit definition and interval certificate of Sections 6--7, this proves the proposed result
+\[
+ \boxed{\displaystyle \rho^*=\rho_0=0.53213640314015068297138781439047845\ldots} .
+\]
+
+\textbf{What the saddle means.} The single three-triangle law $F_0$ is tight for $M_0$ and bounds scale-free mechanisms. It is not a worst-case certificate against a seller permitted to tailor an absolute reserve to that very law. For unrestricted mechanisms the adverse family can be taken to be the positive rescalings in Section 30; the smoothings in Section 8 also suffice.
+
+\textbf{Verification status.} This is a computer-assisted proof draft, not a formal proof or a peer-reviewed result. In particular the scripts verify numerical inequalities, not the economic reduction, variational identities or their translation into those inequalities. Those arguments should be independently refereed.
+
+\newpage
+\hd{Equality cases: the adverse law}
+\sect{46. Which distributions can be tight?}
+\textbf{Claim.} Among the regular distributions under consideration, the worst cases of $M_0$ are exactly the common positive rescalings of $F_0$. The same profile is the unique zero in the relaxed middle-range minimization of Section 25.
+
+To see this, first note that the proof excluded any negative value of the relaxed objective, not just those attained by distributions. The witness gives zero. Every zero is therefore itself a global minimum. In the original-law problem, all outer checks are strict and the multiplier of $L$ in Section 3, $\alpha+wg-2wrq/[1+(r-1)q]$, is strictly positive for $q\le.8$. Thus a tight law is already straight below its monopoly price, and its relaxed objective must be zero.
+
+\textbf{Reduction at equality.} Sections 25--29 work without change on a zero minimum: $C\ge .05/g>.05$, the top-band replacement is strict unless that band is already straight, and the remaining structural variations only require minimality. Replace $<$ by $\le$ in the dilation and moment bounds on the objective. The localization tests discard infeasibilities by strict interval separation, so they apply at equality too.
+
+With at most one knot, the checks of Sections 31--34 apply to every such stationary zero. The tail-only test and the small-$x$ test are strict. The remaining numerical exits outside the root box either discard impossible stationary points or give a strictly positive lower bound. Within the root box, strict positive definiteness and stationarity give exactly the Section 6 point. In particular, a zero with at most one knot has exactly one, and its position is $a_0=.843711\ldots$; its cutoff is $u_0=.739636\ldots$.
+
+\textbf{Excluding more knots.} Suppose there are at least two. All the terminal constraints still apply (in particular $X\le X_{\max}$). In \texttt{band.cpp} all feasible exits give strict positivity except when the penalty is zero and the prefix loss has a nonpositive upper bound. Then Section 41 forces $E_0=0$ and $\delta=0$. The first fact identifies the straightened law of Section 39 by the preceding one-knot argument. In particular $a=a_0$ and $\zeta=u_0>g^2a_0=L$.
+
+But $B_0\le K$ since $\delta=0$; there is no projection error at all. On $(L,\zeta)$ the excess $R(z)(s(z)-h)$ discarded in Section 39 is strictly positive: $R(z)>0$ there and $s$ is strictly increasing on its support, since $b>0$. This interval is disjoint from the additional deficit charge. Its positive contribution rules out equality. Hence no additional knots are possible.
+
+\newpage
+\hd{Equality cases: the auction}
+\sect{47. What optimality forces under scale invariance}
+Consider a symmetric, scale-free optimal auction, with payments normalized to be zero at report zero. The following identifies its \emph{expected allocation} away from threshold boundaries on positive bids. It does not assert uniqueness among non-scale-free mechanisms or equivalence of every random implementation.
+
+The auction's ratio on $F_0$ must equal $\rho_0$ by Section 30. In that argument the only tight threshold pairs are $(1,1)$ and $(g,r)$, up to order:
+\begin{itemize}
+\item The separated-maxima tests of Section 8 are strict off the respective maximizers, also at the full-tie discount limit $t\uparrow1$. Indeed each test away from the stationary point uses a strict inequality, or strict concavity on a range containing the maximizer. Below $u$ compare to the strictly smaller endpoint value.
+\item For fixed $0<t<1$, the reciprocal pair has strictly smaller revenue than second price. Take two small quantile intervals on opposite sides of $q_0$, close enough that the lower bid exceeds $t$ times the higher bid. Under all sufficiently small atomless perturbations of Section 8, this event has uniformly positive probability and the virtual values retain a uniform gap, by the distinct slopes on either side of the monopoly knot. On this event the pair sells to the lower bidder half the time. The virtual-surplus loss stays strictly positive in the limit. Thus all pairs with $1<s\le1.06$, $1/s\le t<1$ are strict by monotonicity of $K_s$ there.
+\item A threshold 1 with full ties paired with $1<s\le1.06$ is strict too, since $K_s<K_{1+}$ and $K_{1-}+K_{1+}=2K_1$ by the tie accounting. Two strict markups are worse, and a zero threshold paired with infinity earns nothing.
+\end{itemize}
+
+Thus the opposite-quantile representation is a mixture of the two asserted pairs. This forces half ties in the threshold-1 component, since the top tie has positive mass. Let its overall second-price weight be $\alpha'$. Vary only $q$ in the Section 6 family. Any optimal mixture has derivative zero in that direction at $F_0$. The second-price ratio is $(1+qS)/(2-q+qS)$, with derivative $(1+S)/(2-q+qS)^2>0$. As the interior mixture $\alpha$ already has derivative zero, this linear equation uniquely fixes $\alpha'=\alpha$.
+
+The threshold atoms therefore have masses $w,\alpha,w$ at $g,1,r$. Monotonicity determines the allocation on every open interval between them. The exact choices at ratios $g,r$ do not change expected revenue on this class, whose only possible positive-probability ratio tie is 1.
+
+\newpage
+\hd{Limit behavior}
+\sect{48. Stability in distribution}
+There is also a qualitative consequence for near-worst laws. Normalize each by setting its smallest-quantile monopoly price to 1 as on page 2. A sequence of admissible normalized laws has
+\[
+ \frac{\REV(M_0,F_i)}{\OPT(F_i)}\longrightarrow\rho_0
+ \qquad\Longleftrightarrow\qquad F_i\Longrightarrow F_0
+\]
+where the right side is weak convergence. No assertion of convergence of first moments is necessary.
+
+\textbf{Necessity.} The benchmark divided by $q$ lies in $[1,2]$ by Section 2 and $Q(v)\le q/v$ above price 1. The outer strict margins of Section 25 exclude all $q_i$ outside $[.05,.27]$ eventually. Section 3 gives $L_i\to0$ by its uniformly positive multiplier; in fact
+\[
+ \sup_{q_i\le v\le1} (R_i(v)-R_{0,i}(v))\le L_i/(1-q_i)
+\]
+by the same triangle-area bound. Sections 5 and 45 then imply $F(q_i)+J(s_i)\to0$.
+
+Apply Section 25's compactness argument to any subsequence. Every further convergent subsequence of parameters and profiles has limit the zero classified in Section 46. This yields $q_i\to q_0$ and convergence of tails at every continuity price above 1 by Section 4. Below 1 the displayed chord estimate gives the limiting inverse demand at each fixed quantile strictly larger than $q_0$ and hence the limiting tail at every price strictly below 1, by monotonicity. The price 1 itself satisfies $Q_i(1)=q_i$. This proves weak convergence.
+
+\textbf{Sufficiency.} Conversely Section 9 gives $q_i\to q_0$ under weak convergence. The integral for the second-price revenue and that for the benchmark converge by dominated convergence: the tails are bounded by 1 up to price 1 and by $1/v$ thereafter, and these bounds are squared. Couple the observations by quantiles so $Y_i\to Y_0$ almost surely. For $t=g,r$, the limiting random price $tY_0$ hits the top atom of $F_0$ with probability zero. Thus $P_i(tY_i)\to P_0(tY_0)$ almost surely by monotonicity of the tails and weak convergence at continuity prices. All these revenues are bounded by the monopoly revenue $q_i\le1$, proving convergence of the remaining kernels.
+
+In particular the atomless subclass has the same value by the smoothings on page 6, but its worst case against this auction is an infimum, not a minimum.
+
+\newpage
+\hd{Separate theorem $\cdot$ regularity across support gaps}
+\sect{49. Under interpolated discrete regularity the answer is zero}
+
+\textbf{Different assumption.} For a finite-support law, plot $(0,0)$ and the points
+\[
+                (\Pr[X\ge p],\,p\Pr[X\ge p])
+\]
+at the distinct positive support values $p$, and connect successive points by straight lines in increasing quantile order. Discrete regularity asks for this polygon to be concave. This is not Section 2's assumption on the \emph{actual} quantile revenue curve. We can use strictly positive values and need no convention about a price of zero.
+
+\textbf{Theorem.} For this discrete class, or any larger uncertainty class containing it, the optimal prior-independent worst-case revenue ratio is exactly zero. This remains true with randomization and truthfulness in expectation. The auction does not get the support values as public inputs.
+
+\textbf{Proof.} Fix $0<q<1$ and let a value be $v>1$ with probability $q$, and 1 otherwise. The polygon joins $(0,0),(q,qv),(1,1)$. Its slopes are $v$ and $(1-qv)/(1-q)$ in decreasing order. Yet the actual revenue is $uv$ for quantiles $u<q$ and $u$ for $u>q$, with a downward jump at $q$. Each law has finite positive mean.
+
+For any fixed auction, write $A_i(v)$ and $p_i(v)$ for bidder $i$'s expected allocation and payment at own bid $v$ against an opponent bid of 1. Monotonicity and the payment identity on the common nonnegative type space give
+\[
+ \frac{p_i(v)}v=\frac{p_i(0)}{v}+A_i(v)-\frac1v\int_0^v A_i(t)\,dt
+                    \longrightarrow 0 .
+\]
+Indeed $A_i$ is bounded nondecreasing, so its limit equals its limiting average. Equivalently, for any fixed $t<v$, incentive compatibility gives $p_i(v)\le p_i(t)+v(A_i(v)-A_i(t))$; taking $v$ and then $t$ to infinity suffices for the upper bound.
+
+With exactly one high draw the low bidder pays at most 1 by IR, so the total revenue is at most $o(v)+1$. With no high draw it is at most 1, and with two it is at most $v$, by IR and feasibility. A seller knowing the law can set reserve $v$ and collect at least $q(2-q)v$ in expectation. Therefore
+\[
+  \limsup_{v\to\infty}\frac{\REV(M,F_{q,v})}{\OPT(F_{q,v})}
+  \le \frac{q^2}{q(2-q)}=\frac{q}{2-q}.
+\]
+Let $q$ decrease to zero. Never selling achieves zero, proving the claim. This counterexample is excluded by the regularity used in the conjecture; it does not contradict the main theorem.
+\newpage
+
+\hd{Addendum $\cdot$ 17 December 2026}
+{\LARGE\bfseries What every optimal auction must do\par}
+\medskip
+{\large Log-scale rigidity, exceptional prices, and the meaning of a saddle\par}
+
+\sect{A. Three consequences of the proposed optimal value}
+Return to Section 2's convention: the actual quantile revenue curve is concave. This addendum assumes the proposed main result, including the equality and stability assertions in Sections 46 and 48 where indicated. No new numerical certificate is needed. The necessity results even allow dominant-strategy truthfulness in expectation.
+
+\textbf{1. Rigidity.} Every optimal auction, even without symmetry or scale invariance, has the following expected allocation for almost every positive opponent bid. Run second price with the candidate probability. Otherwise use the candidate favorite rule, but the choice of favorite can have any \emph{fixed} bias. This identifies the allocation away from exact threshold ties. In particular every optimal auction has identical expected revenue on every atomless law in the class. Sections B--E give the proof.
+
+\textbf{2. Real nonuniqueness.} Even among symmetric universally truthful auctions there are distinct optima that earn different revenues on some admissible laws. These differences can exploit top atoms at exceptional prices. See Section F.
+
+\textbf{3. No proper least-favorable prior.} For unrestricted auctions, no countably additive probability distribution over laws gives the exact tight upper bound by expected performance. The scaled witness family suffices for the minimax upper bound; a single least-favorable probability does not. See Section G. This distinction does not change the saddle in the scale-free game.
+
+\sect{Notation from the main draft}
+Write $F_0$ for the three-triangle witness with monopoly price 1 and top $T=1/u_0$, and $M_0$ for the candidate. It runs second price with probability $1-2w$, and otherwise chooses the favorite uniformly. For favorite bid $x$ and other bid $y$, offer the favorite $\g y$ and the other bidder $r x$. The prices are critical thresholds and $\g r>1$, so both bidders cannot qualify at positive bids. The constants are the stationary root, not the rounded decimals:
+\[
+ \g\simeq .91355,\quad r\simeq2.19698,\quad w\simeq.33118,
+ \quad u_0\simeq .73964,\quad \rho_0\simeq .53213640314.
+\]
+In the sequel $X,Y$ are independent draws from $F_0$. We have $\E|\log Y|<\infty$ by its bounded density near zero. Put $K=\E\min(X,Y)=\rho_0\OPT(F_0)$.
+
+\newpage
+\hd{A dual bound for threshold payments}
+\sect{B. Separate the tight thresholds from everything else}
+Write $P(v)=v\Pr[X\ge v]$. Consider the ordered threshold space $[0,\infty]$ with 1 split into $1^-,1^+$ (accept or reject exact ties). Write $k(t)=2\E P(tY)$ for positive finite $t$, with strict acceptance at $1^+$, and $k(0)=k(\infty)=0$. Thus
+\[
+ k(1^-)=K+a,\quad k(1^+)=K-a,\quad a=T\Pr[X=T]^2>0,\quad
+ b=k(\g)-K=K-k(r)>a .
+\]
+By the main draft's threshold checks, $k(\g)$ is the strict maximum over discounts including $1^-$, $k(r)>0$ the strict maximum over $[1.06,\infty]$, and $k$ strictly decreases from $1^+$ to $1.06$.
+
+For every $0<t<1$ we also have $k(t)+k(1/t)<2K$. The reciprocal pair, oriented fairly and breaking boundary ties feasibly, always sells and sometimes switches to the lower bidder, never raising virtual surplus. To see this directly for $F_0$, let $R$ be its quantile revenue curve. The revenue of a fixed threshold equals the integral of $R'$ over the winning quantiles by the fundamental theorem of calculus, including a full or excluded top atom. Randomization and conditioning give the payment identity. On an open set of bid pairs straddling the monopoly price but with lower bid above $t$ times the higher, the lower bidder wins half the time despite a strictly smaller $R'$. This proves strictness.
+
+For $0\le z\le1$ put
+\[
+ h_-(z)=\max_{z\le t\le 1^-}(k(t)-K),\qquad
+ h_+(z)=
+ \begin{cases}
+ b,& z\le1/1.06,\\
+ \min\{b,K-k(1/z)\},& z>1/1.06 ,
+ \end{cases}
+\]
+using $1^-$ in $h_-$ and $1^+$ for the reciprocal in $h_+$ at $z=1$. These functions are continuous nonincreasing and equal $b$ through $\g$. For $\g<z<1$, $h_-(z)<h_+(z)$ by the strict discount maximum, strict reciprocal bound and monotonicity on $[1^+,1.06]$ when needed. At 1 both equal $a$.
+
+Let $h=(h_-+h_+)/2$ and $\nu=-dh$, a nonzero atomless positive measure on $(\g,1)$. Define
+\[
+ d(t)=\begin{cases} h(t),&t\le 1^-,\\ -h(1/t),&t\ge 1^+ .\end{cases}
+ \quad\Longrightarrow\quad
+ \boxed{\,k(t)-K\le d(t)\,}.
+\]
+Equality holds precisely at $\g,1^-,1^+,r$. Indeed for $s\ge1.06$ use $h(1/s)\le b$ and $1/r<\g$; for $1<s<1.06$ use the strict gap between envelopes.
+\newpage
+\hd{The log-scale identity}
+\sect{C. Every local gain must be paid for at the boundaries}
+Normalize expected payments to zero at own bid zero, which can only raise revenue by IR, and symmetrize. If the original auction is optimal, the result is optimal as well. Write $A_u(t)$ for a bidder's resulting allocation at own bid $te^u$, other bid $e^u$. This is nondecreasing in $t$. Represent it as the CDF of a threshold measure $\mu_u$, with missing mass at infinity, placing $A_u(1)-A_u(1-)$ at $1^-$ and $A_u(1+)-A_u(1)$ at $1^+$. Other boundary choices are immaterial under the law of $X/Y$, which is atomless except at 1.
+
+Define
+\[
+ G_y(u)=2\E_X\left[X A_u(X/y)-y\int_0^{X/y}A_u(t)\,dt\right],
+ \qquad G(u)=\E_Y G_Y(u)=\int k(t)\,d\mu_u(t).
+\]
+The last identity is the normalized DSIC payment formula applied to the threshold mixture. Put
+\begin{align*}
+ D(u)={}&\int(K+d(t)-k(t))\,d\mu_u(t)+a(1-2A_u(1))\\
+        &+\int[1-A_u(z)-A_{u+\log z}(1/z)]\,d\nu(z)\ \ge0 .
+\end{align*}
+All three terms are nonnegative by Section B and feasibility. Because $h(t)=a+\nu((t,1))$ and $\nu$ has no atoms, integration of $d$ against $\mu_u$ gives
+\[
+ \int d(t)\,d\mu_u(t)=a(2A_u(1)-1)+\int [A_u(z)+A_u(1/z)-1]\,d\nu(z).
+\]
+Indeed each threshold below 1 gets the $+a$ term and counts thresholds $t\le z$ inside the integral; above 1 it gets $-a$ and the integral counts $-\mathbf1_{t>1/z}$. Substitution yields
+\[
+ G(u)-K=-D(u)+\int[A_u(1/z)-A_{u+\log z}(1/z)]\,d\nu(z).
+\]
+
+Let $W(s)$ denote actual revenue of this normalized symmetric auction under the law of $e^s X$, divided by $e^s$. Then $W(s)\ge K$ and $W(s)=\E_Y G_Y(s+\log Y)$ by the payment formula. Define the bounded function
+\[
+ \Phi(s)=\E_Y\int_s^{s+\log Y} G_Y(u)\,du+
+               \int\left(\int_{s+\log z}^s A_u(1/z)\,du\right)d\nu(z).
+\]
+Use oriented integrals. Boundedness follows from $0\le G_y\le 2\E X$, $\E|\log Y|<\infty$, and $z\ge\g$. By Fubini and translation, for any $L<R$,
+\[
+ \boxed{\quad \int_L^R [W(s)-K+D(s)]\,ds=\Phi(R)-\Phi(L).\quad}
+\]
+Thus $\Phi$ is nondecreasing. The next step is to show that both ends have the same limit.
+
+\newpage
+\hd{Both boundaries have identical limiting behavior}
+\sect{D. A scale average determines the total slack}
+Average $A_u(t)$ over $I_N=[0,N]$ or $[-N,0]$. For either choice, take a Helly subsequence of the averaged monotone functions, also converging at $t=1$. Denote the limiting allocation by $A$. Shifting the averaging interval by any fixed $c$ changes the average by at most $2|c|/N$, uniformly in $t$.
+
+Consequently $A(z)+A(1/z)\le1$ at common continuity points by averaged feasibility, and $A(1)\le1/2$. For each of the main draft's Section 6 laws near $F_0$, the revenue guarantee passes to $A$: the ratio of independent draws is atomless except at 1, the payment integral ignores other discontinuities, the shift by the log opponent value is fixed for each positive opponent bid, and bids are bounded. This uses the guarantee for all positive rescalings of each such law.
+
+For constant-in-$u$ allocation $A$ the identity for $G$ on page 41 reads $G=K-D$. The feasibility just obtained suffices for $D\ge0$, since $\nu$ is atomless. Hence $D=0$. The only threshold masses are at $\g,1^-,1^+,r$, with $A(1)=1/2$. For $\nu$-almost all $z\in(\g,1)$ we have $A(z)+A(1/z)=1$. As $1/\g<r$, this forces the masses at $\g,r$ to be equal, say $w'$. Thus $A$ implements the candidate mixture with favorite probability $2w'$.
+
+Vary the monopoly quantile $q$ in Section 6 while keeping the upper profile fixed. For any such optimal mixture the ratio derivative at $q_0$ must vanish. It is affine in $w'$, vanishes at $w$, and for $w'=0$ is strictly positive: the second-price ratio is $(1+qS)/(2-q+qS)$ with fixed $S\ge0$. Thus $w'=w$. Denote this common limiting allocation by $A_*$, ignoring discontinuity choices at $\g,r$.
+
+Now the average of $\Phi$ on $I_N$ along the same subsequence converges to
+\[
+ \E_Y[(\log Y)G_Y^*]+\int(-\log z)A_*(1/z)\,d\nu(z),
+\]
+where $G^*$ uses $A_*$. Indeed average each translated integrand in its definition; the same boundedness and shift estimates give dominated convergence. The formula is independent of the direction of averaging. A bounded monotone function has averages on these two intervals tending to its two endpoint limits. Therefore $\Phi$ is constant, and
+\[
+                    W(s)=K,\qquad D(s)=0\qquad\text{for a.e. }s\in\R .
+\]
+
+\textbf{A quantitative upper bound, even without optimality.} For any auction, Section C's identity still holds after symmetrization and normalization, with $D\ge0$ but not necessarily $W\ge K$. Each fixed threshold earns at most monopoly revenue per bidder, so $G_y\le2q_0$. The oscillation of $\Phi$ is at most $2q_0\E|\log Y|+(b-a)|\log\g|$. Since $\E[(-\log Y)_+]=-\log q_0$ by integrating the lower tail, $\E[(\log Y)_+]\le q_0\log T$, and $\OPT(F_0)\ge q_0(2-q_0)$, the expected ratio for uniform log scale on $[L,R]$ is at most
+\[
+        \rho_0+\frac{2.4}{R-L}.
+\]
+This gives an explicit sequence of proper approximate adversarial priors.
+\newpage
+\hd{Identifying allocations without imposing symmetry}
+\sect{E. Only the bias in the favorite can vary}
+Since $D(u)=0$ almost everywhere, the threshold support of the symmetrization is contained in $\{\g,1^-,1^+,r\}$ and $A_u(1)=1/2$ for such $u$. Its allocation is constant on the open intervals between these thresholds, zero before $\g$ and one after $r$.
+
+Return to the two individual bidder allocations, before symmetrization. Their mean is $A_u$. Each is nondecreasing in the bidder's own bid, so each must also be constant on all those open intervals. For bidder $i$ and opponent bid $e^u$, denote the allocation on $(\g,1)$ by $p_i(u)$ and the allocation on $(1,r)$ by $1-q_i(u)$. For almost every $(u,z)$ under Lebesgue measure times $\nu$, the last term of $D$ gives
+\[
+ \tfrac12(p_1(u)+p_2(u))=\tfrac12(q_1(u+\log z)+q_2(u+\log z)).
+\]
+This uses $\g<z<1$ and $1<1/z<r$. The null exceptions for $u+\log z$ are harmless by Fubini. By feasibility in each orientation, $p_i(u)\le q_{3-i}(u+\log z)$. Hence
+\[
+                    p_i(u)=q_{3-i}(u+\log z)
+                  \quad\text{for a.e. }(u,z).
+\]
+For a full-$\nu$ set of $z$ these translations agree almost everywhere in $u$. Thus every difference of two log values from this set is a period of $q_i$ modulo null sets. There are arbitrarily small nonzero differences since $\nu$ is nonzero and atomless. The periods generate a dense subgroup of $\R$. By continuity of translations in $L^1_{\rm loc}$ these bounded measurable functions are constant almost everywhere. Equivalently their convolutions with smooth compactly supported kernels are continuous with dense periods, hence constant, and an approximate identity recovers the functions.
+
+Write $p_i=q_{3-i}=P_i$ for the constants. Section D's average gives $P_1+P_2=2w$. Thus the allocation agrees away from threshold ties with the rule that uses second price with probability $1-2w$ and favors bidder $i$ with probability $P_i$. At ratio 1 the residual tie split may depend on the common bid. Any constant split of the favorite probabilities attains the same revenue as $M_0$ by i.i.d.\ symmetry.
+
+\textbf{Payments.} Since $W=K$ almost everywhere, restoring the original zero-report payments cannot subtract positive expected revenue on those scales. Each such payment is nonpositive and the scaled witness has positive density below its top. Taking arbitrarily large such scales proves zero-report payments vanish for almost every positive opponent bid. The threshold exceptions are immaterial under atomless regular laws: these have densities, since away from the top the concavity of $R$ makes $V=R/u$ have slope bounded strictly below zero on interior compact quantile intervals, and its inverse locally Lipschitz. The DSIC identity therefore yields identical expected revenue on every such law.
+
+\newpage
+\hd{Why the unrestricted game still differs}
+\sect{F. An explicitly different family of optimal rules}
+For these two final consequences use the main draft's uniqueness and stability results. Allow the favorite discount to depend on the other bid $y$: any measurable $d(y)\in(1/r,1)$ still gives a universally truthful, ex-post IR rule. Indeed the other bidder's offer remains $rx$; if $y\ge rx$ at positive bids then $x<d(y)y$, so the two threshold conditions never overlap. Keep the favorite at the all-zero tie.
+
+Fix a nonempty countable set $S\subset(0,\infty)$ and take
+\[
+                         d(y)=\g-\delta\,\mathbf1_{y\in S}.
+\]
+Require $\g-\delta>.85$. This changes expected revenue only if the top is an atom belonging to $S$. If the top divided by the monopoly price is at least $1/.85$, both affected offers are above the monopoly price. The lower price can only improve revenue. Otherwise the law, normalized as in the main draft, has support in $[0,1/.85]$. On this class the ratio of $M_0$ is at least $\rho_0+\epsilon$ for some uniform $\epsilon>0$: a sequence approaching $\rho_0$ would converge weakly to $F_0$ by Section 48, impossible since $T>1/.85$.
+
+Lowering the offer loses at most a fraction $\delta/\g$ of its expected revenue, by monotonicity of the sale probability. Thus any sufficiently small $\delta>0$ works, for instance $\delta<\g\epsilon$ as well. The new auction strictly improves on each scaled witness with top in $S$ since $P$ strictly decreases there between the two prices. This proves nonuniqueness even in revenue on the full class, not merely in the implementation.
+
+\sect{G. No countably additive saddle prior on laws}
+Suppose a probability over laws bounds every auction's expected ratio by $\rho_0$. Since $M_0$ guarantees this ratio, Section 46 forces the probability to be carried by positive rescalings of $F_0$. Set $\phi(y)=-y/(1+y)$ and use $d(y)=\g+\eta\phi(y)$ for small $\eta>0$. At scale $c>0$ the ratio derivative at zero is
+\[
+ \frac{2w}{\OPT(F_0)}\,\E[Y P'(\g Y)\phi(cY)]>0 .
+\]
+Indeed $\E[Y P'(\g Y)]=0$ by stationarity. Subtract $\phi(c/\g)$ inside the last factor. The resulting difference is positive for $Y<1/\g$ and negative above, exactly as $P'(\g Y)$. Differentiation is valid also under the scale probability: $P$ is Lipschitz below $\g T$, with a left derivative there, and its interior corners are hit with probability zero. Bounded $Y$ and $\phi$ give uniform domination. Thus the expected ratio has strictly positive derivative, a contradiction. No fixed positive perturbation size for \emph{all} scales is asserted.
+\end{document}

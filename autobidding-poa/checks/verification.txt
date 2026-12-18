@@ -1,0 +1,15 @@
+Rational enclosures for three bidders, optimized undominated profile:
+z: 0.137053293452138625 < z < 0.137053293452138626
+c: 1.146889268580077617 < c < 1.146889268580077618
+r: 8.443321005546816391 < r < 8.443321005546816392
+U: 1.871923757066856208 < U < 1.871923757066856209
+Checked the slack identities at 17,064 rational tuples.
+Checked tie witnesses for n=2,...,100 and the 13/6 example.
+Checked both undominated branches on rational brackets and exact boundary cases.
+Strictly positive three-bidder equilibrium witnesses (r=2):
+ratio at eta=1e-1: 1.436605634832 < ratio at eta=1e-1 < 1.436605634833
+ratio at eta=1e-2: 1.638384997161 < ratio at eta=1e-2 < 1.638384997162
+ratio at eta=1e-3: 1.663783851877 < ratio at eta=1e-3 < 1.663783851878
+ratio at eta=1e-4: 1.666377838518 < ratio at eta=1e-4 < 1.666377838519
+ratio at eta=1e-6: 1.666663777783 < ratio at eta=1e-6 < 1.666663777784
+All checks passed. The universal proofs are analytic, not a finite extrapolation.

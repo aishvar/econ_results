@@ -1,0 +1,469 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.95in,bottom=0.94in]{geometry}
+\usepackage{amsmath,booktabs,xcolor,hyperref}
+\definecolor{teal}{HTML}{046C68}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{mint}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The exact price of anarchy of proportional first-price autobidding}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\secname}[2]{\noindent{\bfseries\Large\color{ink}#1\quad #2}\par\vspace{4pt}}
+\newcommand{\lead}[1]{\par\smallskip{\bfseries\color{teal}#1}\enspace}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\poa}{\mathrm{PoA}}
+\newcommand{\qed}{\hfill{\color{teal}\rule{5pt}{5pt}}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{mint}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+{\bfseries\color{ink}\fontsize{24}{27}\selectfont The exact price of anarchy of\\ proportional first-price autobidding\par}
+\vspace{3pt}
+{\color{teal}Research draft\quad / \quad 17 December 2026\quad / \quad Independent verification invited\par}
+\medskip
+For three bidders the best exponent is \textbf{two}, with an exact worst-case ratio of
+\textbf{five thirds}. The larger figure $1.871923757\ldots$ is also sharp, but for profiles
+that rule out an improving change on any one query at a time. The two optima answer different questions.
+\panel{\textbf{Theorem 1.}\enspace For $n\ge2$ bidders and every real $r>0$, the exact
+worst-case pure-equilibrium ratio is
+\[
+ \poa_n(r)=1+\frac{\big((n-1)r^r\big)^{1/(r+1)}}{1+r},
+ \qquad \min_{r>0}\poa_n(r)=2-\frac1n.
+\]
+The minimum is attained only at $r=n-1$. Every finite instance admits a pure equilibrium.
+The optimum is also a lower bound for the wider mechanism class in Section 5.}
+
+\lead{1\quad Model.}There are arbitrarily many, but finitely many, independent
+single-slot auctions (queries). Bidder $i$ values a win of query $j$ at $v_{ij}\ge0$ and
+submits an arbitrary finite vector of nonnegative bids. On a contested query (at least
+two strictly positive bids), allocation and expected payment are
+\[
+ x_{ij}=\frac{b_{ij}^r}{\sum_\ell b_{\ell j}^r},\qquad p_{ij}=x_{ij}b_{ij}.
+\]
+A sole positive bid wins for free. All-zero queries are unallocated and free.
+Write $V_i=\sum_j x_{ij}v_{ij}$ and $S_i=\sum_j p_{ij}$. Each bidder maximizes $V_i$
+subject only to $S_i\le V_i$. Expectations are taken before applying this aggregate
+constraint. There is no extra budget, scalar bidding restriction, or secondary preference
+for spending less. Hence liquid welfare is $W=\sum_i V_i$ and $\opt=\sum_j\max_i v_{ij}$.
+Exclude the trivial case $\opt=0$.
+
+A \textbf{pure equilibrium} is a feasible profile with no feasible, strictly value-improving
+unilateral change of an entire bid vector. Feasibility of a deviation refers only to the
+deviator. A profile is \textbf{undominated} in the sense of Cai et al.\ [1, Definition 2.5]
+if the same test holds for each single-coordinate change. We take the supremum of
+$\opt/W$ over instances and the respective profiles. With one bidder both ratios are one.
+
+\lead{Why they differ.}At equilibrium, all of a bidder's paid queries face the same
+marginal tradeoff between spend and value. The next two pages turn that condition into
+a sharp bound. A single-coordinate test does not impose this tradeoff.
+
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Pure equilibrium}} & \multicolumn{2}{c}{\textbf{Undominated}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Bidders & Best $r$ & Ratio & Best $r$ & Ratio \\
+\midrule
+2  & 1 & $3/2$ & 5.737157 & 1.800243\\
+3  & 2 & $5/3$ & 8.443321 & 1.871924\\
+4  & 3 & $7/4$ & 11.158326 & 1.905321\\
+10 & 9 & $19/10$ & 27.465023 & 1.962866\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\secname{2}{A bidder-level inequality}
+Fix a pure equilibrium. A positive valuation always receives a positive bid: otherwise
+bidding half the value raises expected value and weakly increases surplus. This argument
+also holds at undominated profiles. Thus free queries have no welfare loss. Below we
+suppress query indices and write $a=1/r$.
+
+\lead{Spend as a function of share.}Fix a bidder's rivals with
+$A=(\sum_{\ell\ne i}b_\ell^r)^{1/r}>0$. Each own share $x\in[0,1)$ corresponds to a
+unique bid and spend:
+\[
+ b(x)=A\left(\frac{x}{1-x}\right)^a,\qquad
+ P(x)=xb(x),\qquad P'(x)=b(x)\left(1+\frac{a}{1-x}\right).
+\]
+For $0<x<1$, $P''(x)=a(1+a)b(x)/(x(1-x)^2)>0$; also $P'(0)=0$ from the right.
+
+\lead{Common marginal condition.}Call a bidder active if they value at least one contested
+query positively. For such a bidder the aggregate constraint binds, since otherwise
+a small increase on that query is profitable and feasible. Vary only the interior shares
+on all positive bids on contested queries. Let $v$ collect their values and
+$g=(P'_j(x_j)-v_j)_j$ the gradient of spend minus value. There is no direction $u$
+with $v\cdot u>0$ and $g\cdot u<0$: a small move would improve value and maintain
+feasibility. Since $v\ne0$, this implies $g=\tau v$ for some $\tau\ge0$. Indeed, for
+linearly independent vectors one could prescribe both dot products, and a negative
+multiple is impossible by taking $u=v$.
+
+Thus, for one scalar $\mu=1/(1+\tau)$ per active bidder, every positive contested bid
+satisfies
+\[
+ v_j=\mu P'_j(x_j).
+ \tag{1}
+\]
+Set $\mu=0$ for an inactive bidder; (1) still holds, even if that bidder spends
+unnecessarily. Define $\Delta_j=x_jv_j-p_j$. For each bidder,
+$\sum_{j\ {\rm contested}}\Delta_j\le0$: for active bidders this follows from binding
+and the free items' nonnegative value; for inactive bidders it holds termwise.
+Consequently $\mu<1/(1+a)$, since otherwise $P'_j(x_j)>(1+a)b_j$ would make all
+positive paid coordinates of an active bidder strictly surplus-producing.
+
+\lead{The certificate.}Set $D=1-(1+a)\mu>0$, $f=a\mu/D\ge0$ for the bidder. At
+any positive paid coordinate put $d=(1-x)/x$. Identity (1) gives
+$\Delta=pD(f/d-1)$ and therefore
+\[
+ \boxed{\quad f\Delta-d\Delta=pD\frac{(d-f)^2}{d}\ge0,\qquad
+ xv+f\Delta=p\left(\mu+\frac{(1+f)a\mu}{d}\right)\ge0.\quad}
+ \tag{2}
+\]
+The second inequality also holds at zero bids, where both sides of the inequality vanish.
+Crucially, $f$ does not change across the bidder's queries.
+
+\lead{An inverse construction.}There is also a useful way to generate test instances.
+Start from \emph{any} strictly positive bid matrix, evaluate its shares and marginal
+spends, and choose
+\[
+ \mu_i=\frac{\sum_j p_{ij}}{\sum_j x_{ij}P'_{ij}(x_{ij})},
+ \qquad v_{ij}=\mu_i P'_{ij}(x_{ij}).
+\]
+Then $0<\mu_i<1$ and each constraint binds. Convexity ensures that every alternative
+share vector yields $S'_i-S_i\ge(V'_i-V_i)/\mu_i$, so a strict gain is infeasible.
+This verifies global best responses, not merely first-order conditions.
+
+\newpage
+\secname{3}{The sharp bound and a matching instance}
+On each contested query select a highest-value bidder $h$ with positive bid, breaking
+ties arbitrarily. If all values vanish any positive bid will do. The query's welfare loss is
+\begin{align*}
+ v_h-\sum_i x_i v_i
+ &= (1-x_h)b_h+d_h\Delta_h-\sum_{i\ne h}x_i v_i\\
+ &\le (1-x_h)b_h+\sum_i f_i\Delta_i .
+\end{align*}
+The two inequalities in (2) apply to $h$ and the remaining bidders, respectively. Summing
+and using the sign of each bidder's total contested surplus gives
+\[
+ \opt-W\le\sum_{j\ {\rm contested}}(1-x_{h(j),j})b_{h(j),j}.
+ \tag{3}
+\]
+This is where the ability to move spend across queries matters.
+
+\lead{A one-variable maximization.}Put $k=n-1$,
+$M=(k^{-1}\sum_{i\ne h} b_i^r)^{1/r}>0$, $t=b_h/M$.
+Convexity of $z^{1+1/r}$ on nonnegative reals gives $\sum_{i\ne h}b_i^{r+1}\ge kM^{r+1}$.
+Hence, for total expected payment $P_{\rm tot}=\sum_i p_i$ on this query,
+\[
+ \frac{(1-x_h)b_h}{P_{\rm tot}}
+ =\frac{b_h\sum_{i\ne h}b_i^r}{b_h^{r+1}+\sum_{i\ne h}b_i^{r+1}}
+ \le\frac{kt}{t^{r+1}+k}
+ \le L_n(r):=\frac{(k r^r)^{1/(r+1)}}{r+1}.
+\]
+The last function of $t$ peaks when $t^{r+1}=k/r$, by differentiation.
+Summing, (3) implies $\opt-W\le L_n(r)\sum_i S_i\le L_n(r)W$.
+
+\lead{Equality with $n$ queries.}Let $s=(r/k)^{1/(r+1)}$. On one main query use
+bids $(1,s,\ldots,s)$ and values $(1,0,\ldots,0)$. Each rival has its own private
+query worth $s^{r+1}/(1+ks^r)$ to it and zero to others, with the owner alone bidding
+one. Each rival obtains all value it can possibly get, and its private value covers
+its main payment exactly. The first bidder's only way to improve is to bid above one
+on the main query, infeasible even after changing every other bid. This is a pure
+equilibrium. Here $W=(1+ks^{r+1})/(1+ks^r)$, $\opt-W=ks^r/(1+ks^r)$,
+and $(\opt-W)/W=L_n(r)$. If positive rival values on the main query are preferred,
+give each rival $0<\epsilon<\min(1,s)$ there and reduce its private value by
+$\epsilon s^r/(1+ks^r)$. Any increase then strictly raises its deficit beyond its private
+surplus, and the same ratio is approached as $\epsilon\downarrow0$.
+
+\lead{Optimal exponent.}Since $(\log L_n)'=\log(r/k)/(r+1)^2$, the unique minimum
+is at $r=k$. At $n=3$ all main bids are one, the two private values are $1/3$ each,
+$W=1$, and $\opt=5/3$.\qed
+
+\lead{Why exact equality is special.}At equality every contested query has all rival
+bids positive by equality in the power mean and in the one-variable maximization.
+The second inequality of (2) forces each such rival to have $\mu_i=0$, so no rival
+values any contested query. A contested query with all values zero would give strict
+slack in (3). Thus all contested queries share a single positive-value bidder. For
+this bidder the square in (2) must vanish, forcing $\Delta=0$ and $v=b$ on each.
+
+\newpage
+\secname{4}{Existence for every finite instance}
+\textbf{Proposition.} For all $r>0$, a pure equilibrium exists with no positive bids on
+zero-valued queries. Thus the previous theorem is not a bound only on a potentially
+small set of instances with equilibria.
+
+\lead{Reduction.}Set all bids for zero valuations to zero. If only one bidder values a
+query, have that bidder bid one and win for free. Leave queries with no positive values
+unallocated. Denote the resulting total private value of bidder $i$ by $F_i\ge0$.
+Only the queries with at least two positive valuations remain to be handled; call
+them shared queries. If there are none we are done.
+
+\lead{A compact game.}On every positive-valued shared coordinate, impose the
+temporary bid bounds $[\delta,H]$ where
+\[
+ 0<\delta<\min_{v_{ij}>0}v_{ij}\min\left\{\frac12,\frac{1}{1+2/r}\right\},
+ \qquad H>n\max_i\sum_j v_{ij}.
+\]
+Every such coordinate now faces a strictly positive rival. With rival bids fixed,
+each bid interval maps continuously and bijectively to a closed interval of shares
+in $(0,1)$. Bidder $i$ solves
+\[
+ \max_x \sum_j v_{ij}x_j,\qquad
+ \sum_j\big(P_j(x_j)-v_{ij}x_j\big)\le F_i
+\]
+on the resulting box over its positive-valued shared queries. Bidders without any
+such queries have no choice to make. Bidding $v_{ij}/2$ gives interior shares
+with strict feasibility. A bid $H$ is infeasible: it wins at least $1/n$ and costs
+more than the bidder's entire possible value.
+
+\lead{Single-valued and continuous.}Compactness gives an optimum, and strict
+convexity of spend gives uniqueness. If two distinct optima existed, their midpoint
+in share space would be strictly feasible and one could raise a positive-valued
+coordinate, since no feasible point reaches the upper bid bound. For continuity,
+take a convergent sequence of opposing bids and any limit point of the associated
+optimal bids. The limit point is feasible. If a strictly better response existed at
+the limit, mix its shares slightly with the strictly feasible shares above. The
+corresponding fixed bid vector is still better, and remains so and feasible for all
+sufficiently close opponents by continuity. This contradicts optimality along the
+subsequence. Uniqueness then gives continuity of the best response in bids.
+
+\lead{Release of the bounds.}Brouwer's theorem supplies a fixed point of the joint
+best-response map on the bid box. No lower bid bound binds there: at bid $\delta$
+one has $x\le1/2$, so $P'(x)\le\delta(1+2/r)<v_{ij}$. Raising that share would
+increase both value and surplus. Any unrestricted profitable feasible deviation
+can retain all private wins and omit zero-valued bids. Mix its new shares slightly
+into the fixed point's interior shares. This remains feasible by convexity, improves
+value, and lies within the box, a contradiction.\qed
+
+\lead{Strict positivity does not improve the supremum.}Keep the main bids of
+Section 3. On each private query let the owner bid $\eta$ and all others bid
+$\eta^{1+2/r}$, for $\eta>0$. Derive all values from the inverse construction in
+Section 2. These are exact equilibria with every value and bid positive. As
+$\eta\downarrow0$, the owner share $1/(1+k\eta^2)$ tends to one and its marginal
+spend is asymptotic to $1/(rk\eta)$; all nonowners' marginal spends tend to zero.
+Thus the rivals' multipliers tend to zero, their main values vanish, and by binding
+each owner's private value tends to its original main payment. The first bidder's
+private values vanish, so its main value tends to one. The ratios converge to
+Theorem 1, with no free or uncontested auctions.
+
+\newpage
+\secname{5}{Can other anonymous mechanisms do better?}
+\textbf{Theorem 2.} Consider any prior-free mechanism that acts separately on each
+query, with total allocation at most one, nonnegative expected charges, and the
+following conventions. Zero bids lose and cost nothing, and a lone positive bidder
+can secure a free full win. Assume a pure equilibrium exists at least on an instance
+with $n$ queries where only the first query has value, equal to one for every bidder.
+Then the mechanism has worst-case pure-equilibrium ratio at least $2-1/n$.
+
+The result holds even if individual query rules are different and depend on the number
+of queries, but they must remain fixed across the two valuation profiles. Neither
+anonymity nor monotonicity is needed. Allocation and payment must not depend on bids
+on other queries. The proportional family satisfies these requirements by Section 4.
+
+\lead{Proof.}In the assumed equilibrium, write $x_i,p_i$ for each bidder's share and
+expected payment on the first query. Feasibility and nonnegativity give $0\le p_i\le x_i$.
+Any alternative bid on this query securing $y>x_i$ against the fixed opponents must
+cost strictly more than $y$: otherwise the bidder could adopt it and bid zero everywhere
+else. Choose $h$ with $x_h\le1/n$.
+
+Now keep the first-query bids. Give $h$ value one there and the other bidders value
+zero. For each $i\ne h$, give it one distinct private query worth $p_i$, with all other
+valuations zero. Have each owner take the private query for free. Each rival gets its
+entire possible value, and $h$ cannot improve: it has no private surplus to finance a
+better first-query allocation. This is a pure equilibrium. Its ratio satisfies
+\[
+ W=x_h+\sum_{i\ne h}p_i\le1,\qquad \opt-W=1-x_h\ge1-1/n .
+\]
+If $W=0$ the loss ratio is infinite. Otherwise division proves the claim.\qed
+
+\lead{Strictly positive main values.}Give each rival value $\epsilon\in(0,1)$ instead,
+and set its private value to $\max(0,p_i-\epsilon x_i)$. Increasing the share to $y>x_i$
+would create a deficit greater than $(1-\epsilon)y$, more than its private surplus.
+This yields the same lower bound in the limit.
+
+\lead{Extensions.}A full private win is not necessary. If bidder $i$ can attain its
+maximal uncontested share $\pi_i^0>0$ for free on its private query, give it value
+$p_i/\pi_i^0$ there. Its realized value is still $p_i$, and the optimum can only rise.
+Likewise, the symmetric test value one can be replaced throughout by any common
+positive value. If at least one such test game has a pure equilibrium, the lower
+bound follows. If none does, this is itself a restriction on any claimed general
+guarantee.
+
+\lead{Alternative sufficient hypothesis.}The $n$-bidder version of [1, Theorem 4.1]
+follows directly, without an existence premise. At a positive symmetric tie let each
+share be $\pi\in(0,1/n]$ and conditional price $c>0$. Suppose any larger share costs
+at least $c$ per win. On the main query use values $(c-\epsilon,\epsilon,\ldots,\epsilon)$
+with $0<\epsilon<c/2$. If the maximal uncontested share $\pi_0>0$ is attained for free,
+give each bidder its own private value $\pi(c-v_i)/\pi_0$. Each binds; more main share
+demands more surplus than possible. The limiting ratio is
+$1/(n\pi)+(n-1)/(n\pi_0)\ge2-1/n$.
+
+\newpage
+\secname{6}{Exact answer for single-query deviations}
+Let $U_n(r)$ denote the worst-case ratio for undominated profiles. Put $k=n-1$,
+$A=k^{-1/r}$, $q=1+1/r$, $B=r+1$. Define
+\[
+ C(y)=\frac{r y(1+A y^q)}{1+B y},\quad
+ k c^{r+1}+c=r,\quad c>0,\quad y_*=k c^r.
+\]
+The root $c$ exists and is unique by monotonicity. Let $y_0$ solve $C(y_0)=1$,
+equivalently $r A y_0^{2+1/r}=1+y_0$. The function $C$ strictly increases from zero
+to infinity, since $y/(1+B y)$ and $1+A y^q$ increase.
+\panel{\textbf{Theorem 3.}\quad
+$\displaystyle U_n(r)=1+\begin{cases}
+ 1/c,& c y_*\ge1,\\[2pt]
+ y_0,& c y_*<1.
+\end{cases}$\quad Both branches are attained.}
+
+\lead{Two lower bounds on welfare.}Ignore queries with all values zero. On each
+remaining query choose a highest-valued bidder with value $v$, share $x>0$, and write
+$w=xv$, $y=(1-x)/x$. On a contested query, $v\le P'(x)$ or else an increase in that
+coordinate would improve value and surplus simultaneously. As in [1, Lemmas 5.2--5.4],
+the power mean inequality on rival bids gives
+\[
+ P_{\rm tot}\ge xb(1+A y^{1+1/r})\ge w C(y).
+\]
+Indeed $b\ge v r y/(1+(r+1)y)$ follows by substituting $x=1/(1+y)$ into $P'$.
+For free queries $y=0$ and $C(0)=0$. Consequently
+\[
+ W\ge\sum_j w_j,\qquad W\ge\sum_j w_j C(y_j),\qquad
+ \opt-W\le\sum_j w_j y_j .
+\]
+
+\lead{Convex minorant.}For $F(y)=C(y)/y$, direct differentiation gives
+\[
+ F'(y)=\frac{B\big(Ay^{1/r}(1+y)-r\big)}{(1+B y)^2}.
+\]
+$F$ decreases up to $y_*$ and increases thereafter, with $F(y_*)=c$.
+More precisely, $F'(y_*)=0$ and $F''(y_*)>0$, so $C''(y_*)>0$. For $y>0$,
+\[
+ \frac{(1+B y)^3}{r} C''(y)
+ =-2B+A y^{q-1}\big[q(q+1)+2(q^2-1)B y+q(q-1)B^2 y^2\big].
+\]
+The right side increases strictly. Thus $C$ is convex beyond $y_*$, where its tangent
+is $cy$. Let $L(y)=cy$ up to $y_*$ and $L(y)=C(y)$ thereafter. This is a convex
+minorant; in fact it is the largest one, since any convex minorant lies below the chord
+from $(0,0)$ to $(y_*,C(y_*))$ on that interval.
+
+\newpage
+\secname{7}{Sharpness and the best undominated exponent}
+Let $\bar y=\sum_j w_j y_j/\sum_j w_j$. Jensen's inequality and the two welfare
+bounds give
+\[
+ \frac{\opt-W}{W}\le \frac{\bar y}{\max(1,L(\bar y))}.
+\]
+If $c y_*\ge1$, this expression is at most $1/c$, attained as a scalar bound at
+$\bar y=y_*$. Otherwise $y_0>y_*$; it increases as $\bar y$ up to $y_0$, and then
+decreases as $1/F(\bar y)$. Thus the second branch is $y_0$.
+
+\lead{Matching construction.}Take $y=y_*$ in the first branch and $y=y_0$ in the
+second. Write $s=(y/k)^{1/r}$ and $h=1+(1+y)/(r y)$. On each of $n$ queries
+designate a different bidder. The designated bidder bids one and values that query at
+$h$; each other bidder bids $s$ and values it at zero. Each bidder's own designated
+share is $1/(1+y)$, and the sum of its shares on the other $k$ queries is $y/(1+y)$.
+Thus every bidder has
+\[
+ \text{spend } \frac{1+sy}{1+y},\quad
+ \text{contested value } \frac{h}{1+y},\quad
+ \text{private value } \frac{1+sy-h}{1+y}.
+\]
+The last term is provided by a separate free private query, omitted if zero. It is
+nonnegative because $(1+sy)/h=C(y)\ge1$; in the second branch it is exactly zero.
+All bidders bind. On the only valued contested coordinate $P'(x)=h$, so strict
+convexity makes any increase in that share alone infeasible. Other single-coordinate
+moves cannot raise value. The ratio is $1+yh/(1+sy)=1+y/C(y)$, as required. This
+is not a pure equilibrium: drop the zero-value expenditures and raise the designated
+bid slightly. For example, at $n=3,r=2$ the same construction with $y=2$ gives
+$h=7/4$, private value $5/12$, and ratio $13/6>5/3$.
+
+The undominated supremum is also unchanged by requiring positive bids and values.
+In the case without private queries, give every nondesignated bidder a tiny value
+$\epsilon$ and reduce each designated value by $y\epsilon$, preserving binding. Every
+value stays below its own marginal spend. With strictly positive private surplus,
+replace the free bids on private items by the $\eta$-construction of Section 4. Keep
+the designated values, give every other nonowner coordinate half the smaller of its
+marginal spend and $\eta$, and solve separately for each private owner's value by binding.
+These owner values tend to the positive private surplus and are below their diverging
+marginal spends. Convexity rules out any improving feasible one-coordinate increase.
+
+\lead{Optimizing over exponents.}If $cy_*<1$ then $c<1$ and $r=c+cy_*<2$, so
+$C(1)\le2r/(r+2)<1$ and $1+y_0>2$. The first branch also gives at least two if
+$c\le1$. But $r>k+1$ gives $c>1$ and hence the first branch with ratio below two.
+It suffices to maximize $c$ there. Implicit differentiation gives
+\[
+ c'(r)=\frac{1-k c^{r+1}\log c}{1+k(r+1)c^r}.
+\]
+At a stationary point $r=c+1/\log c$, so its $c>1$ solves
+$e k c^{1+c}\log c=1$. The left side strictly increases from zero to infinity;
+conversely the root with that $r$ satisfies the original equation. Since $c=1$ at
+$r=k+1$ and $1<c\le(r/k)^{1/(r+1)}\to1$ at infinity, this unique stationary
+point is the global maximum. For three bidders $r=8.443321005546816\ldots$,
+$U_3=1.871923757066856\ldots$ at the optimum.\qed
+
+\newpage
+\secname{8}{Scope, prior work and independent checks}
+\lead{Why existence matters.}If no existence requirement is imposed, an anonymous
+allocation-monotone auction can look arbitrarily good by comparison. Give the
+highest positive bid the item for free, break ties uniformly, and leave all-zero
+queries unallocated. Each bidder can guarantee every item it values by outbidding
+its rivals. Every existing pure equilibrium is efficient, but none exists if any
+query has two positive valuations. Its ratio of one over existing equilibria
+is not a competing guarantee on all instances.
+
+\lead{Randomizing a deviation.}Against fixed opposing bids, Jensen's inequality
+shows that matching the mean share on each contested coordinate costs no more
+than any lottery of bids. A free available win may simply be taken. Thus allowing
+an individual to randomize a deviation under the same expected constraint does not
+change our pure-equilibrium test. This is not a bound on mixed equilibria.
+
+\lead{Relation to prior work.}The two-bidder result and the scalar $c$ analysis are
+due to Cai et al.\ [1]. Section 2 generalizes their common-multiplier argument and
+uses a different slack certificate. The all-exponent equality, existence proof,
+equilibrium-transfer lower bound, two-branch undominated result and sharp examples
+are deductions in this draft. The literature search does not establish priority. Earlier work established half-welfare guarantees with constrained
+autobidders [2], two-bidder randomized bounds near 1.896 [3] and 1.8 [4], and
+sharp results for ordinary first price [4,5]. See [6] for a broader account.
+
+\lead{A different payment rule.}The alternative scheme in [7, Section 4, Eq.\ (4)]
+is not a counterexample. Write $T$ for total bids on a query, $A_i=T-b_i$,
+$\alpha=(n-1)\epsilon$. Evaluating the integral gives $p_i=A_i T^\alpha/\alpha$.
+At zero own bid and positive opposing bids this charges a loser. The issue matters
+for existence: take $\alpha=1$, $n\ge3$, a single item, all values one, and no
+binding hard budgets. At any feasible positive profile every bidder must bid
+positively, and $(n-1)T^2=\sum_i p_i\le1$. Holding rivals fixed, $x_i=1-A_i/T$,
+so $dp_i/dx_i=T^2<1$. A small increase improves both value and surplus. The
+all-zero profile also fails if interpreted as unallocated and free, with sole wins
+free. Thus this rule under these conventions lacks pure equilibrium on that example.
+This observation does not assess the paper's other settings.
+
+\lead{Numerical check.}The accompanying \emph{checks.py} certifies the three-bidder
+decimals from the monotone root $k z\exp(1+(1+\exp z)z)=1$, $z=\log c$, with
+rational Taylor enclosures. The universal proofs do not depend on computation.
+
+\medskip
+{\bfseries\color{ink}Primary sources and background}\par
+{\small\raggedright\setlength{\parskip}{3pt}
+[1] Y. Cai, V. Gupta, Y. Jiang, C. Liaw, A. Mehta, G. Velegkas and D. Wang,
+\emph{Efficiency of Generalized Proportional First-Price Auctions Under Auto-bidding},
+\href{https://arxiv.org/html/2609.38698v1}{arXiv:2609.38698v1}, Sections 2--5.
+
+[2] G. Aggarwal, A. Badanidiyuru and A. Mehta,
+\href{https://research.google/pubs/autobidding-with-constraints/}{\emph{Autobidding with Constraints}}, WINE 2019.
+
+[3] A. Mehta, \emph{Auction Design in an Auto-bidding Setting}, \arx{2204.10956}.
+
+[4] C. Liaw, A. Mehta, A. Perlroth, \emph{Efficiency of non-truthful auctions under auto-bidding}, \arx{2207.03630}.
+
+[5] Y. Deng et al., \emph{Efficiency of the First-Price Auction in the Autobidding World}, \arx{2208.10650}.
+
+[6] G. Aggarwal et al., \emph{Auto-bidding and Auctions in Online Advertising: A Survey}, \arx{2408.07685}.
+
+[7] N. K. Thang, \emph{Efficiency of Proportional Mechanisms in Online Auto-Bidding Advertising}, \href{https://arxiv.org/html/2604.12799v1}{2604.12799v1}.\par
+}
+\end{document}
+

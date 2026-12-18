@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+/autobidding-poa/paper/tmp/
+/autobidding-poa/paper/output/
+*.aux
+*.log
+!/prior-independent-auction/verifier/logs/*.log
+!/independent-checks/logs/*.log
