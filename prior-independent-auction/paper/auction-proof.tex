@@ -19,7 +19,7 @@
 \newcommand{\hd}[1]{{\small\color{ink}\textbf{TWO REGULAR BIDDERS}\hfill#1\par}\vspace{3pt}\hrule\vspace{9pt}}
 \pagestyle{plain}
 \begin{document}
-\hd{Research draft $\cdot$ revision 3 $\cdot$ 17 December 2026}
+\hd{Research draft $\cdot$ revision 4 $\cdot$ 18 December 2026}
 {\LARGE\bfseries An optimal prior-independent auction for two regular bidders\par}
 \medskip
 {\large Inverse-price geometry for the prior-independent auction problem\par}
@@ -35,9 +35,9 @@ One item, two risk-neutral bidders, i.i.d.\ nonnegative values from an unknown r
 
 \textbf{Interpolating across support gaps instead: $\rho^*=0$.} If arbitrary discretely regular laws are admitted, two-point distributions already force zero. Page 38 proves this separately. Except on that page we use the first convention.
 
-\textbf{Proposed theorem.} The mixture defined exactly on page 4 earns the displayed fraction of optimum in the worst case. It is the conjectured mixture of Anunrojwong [1, Appendix H]. Run second price with probability $33.76453919\%$, and otherwise run the random-favorite mechanism below with discount $.913549712$ and markup $2.196982455$ (all rounded).
+\textbf{Proposed theorem.} The mixture defined exactly on page 4 earns the displayed fraction of optimum in the worst case. Anunrojwong [1, Section 8, Appendix H] conjectured that this mixture is optimal; the exact value is listed as open in [1, 2, 5]. The new contribution here is the matching lower bound. Run second price with probability $33.76453919\%$, and otherwise run the random-favorite mechanism below with discount $.913549712$ and markup $2.196982455$ (all rounded).
 
-\textbf{Upper bound.} Pages 4--6 certify the stationary point, the three-triangle adversary, and all threshold ranges. The log-scale argument of [2] removes any restriction to scale-free mechanisms.
+\textbf{Upper bound.} This is [1, Prop.~H.3] for scale-free mechanisms. Pages 4--6 re-certify the stationary point, the three-triangle adversary, and all threshold ranges. The log-scale argument of [2] removes any restriction to scale-free mechanisms.
 
 \textbf{Lower bound.} Pages 2--3 reduce general regular laws to a functional in inverse price. Pages 16--19 show a violating minimizer would have a cutoff and at most eight reciprocal knots. Pages 20--23 exclude the cases with zero or one knot. Pages 24--34 exclude all remaining shapes by controlling the effect of projecting the last band onto its reciprocal chord. The key dimensionless error vanishes near the conjectured worst case.
 
@@ -346,7 +346,8 @@ Run \texttt{python3 saddle\_certificate.py} with \texttt{python-flint==0.9.0} an
 [1] J. Anunrojwong, \href{https://arxiv.org/pdf/2608.02479v2}{\textit{Robust Scale-Free Auctions}}, v2, 16 August 2026. Sections 2, 6--7 and Appendices E, G, H.\\
 {}[2] J. Hartline, A. Johnsen and Y. Li, \href{https://arxiv.org/pdf/2510.21231v2}{\textit{Scale-robust Auctions}}, v2, 28 August 2026. See especially Appendix A.\\
 {}[3] A. Allouah and O. Besbes, \href{https://doi.org/10.1287/mnsc.2019.3459}{\textit{Prior-Independent Optimal Auctions}}, Management Science, 2020.\\
-{}[4] R. Myerson, \href{https://doi.org/10.1287/moor.6.1.58}{\textit{Optimal Auction Design}}, Mathematics of Operations Research, 1981.
+{}[4] R. Myerson, \href{https://doi.org/10.1287/moor.6.1.58}{\textit{Optimal Auction Design}}, Mathematics of Operations Research, 1981.\\
+{}[5] J. Hartline, \href{https://arxiv.org/abs/2610.01805v2}{\textit{Robustness in Mechanism Design}}, v2, 16 October 2026. Section 4.
 }
 \newpage
 \hd{Sharper guarantee $\cdot$ Outer region}
@@ -1016,7 +1017,7 @@ With exactly one high draw the low bidder pays at most 1 by IR, so the total rev
   \limsup_{v\to\infty}\frac{\REV(M,F_{q,v})}{\OPT(F_{q,v})}
   \le \frac{q^2}{q(2-q)}=\frac{q}{2-q}.
 \]
-Let $q$ decrease to zero. Never selling achieves zero, proving the claim. This counterexample is excluded by the regularity used in the conjecture; it does not contradict the main theorem.
+Let $q$ decrease to zero. Never selling achieves zero, proving the claim. The family is the familiar two-point long-shot example; the only point is that this convention admits it. This counterexample is excluded by the regularity used in the conjecture; it does not contradict the main theorem.
 \newpage
 
 \hd{Addendum $\cdot$ 17 December 2026}

@@ -1,6 +1,6 @@
 An optimal prior-independent auction for two regular bidders
-Computer-assisted proof draft, revision 3, December 17, 2026.
-Manuscript: auction-proof-v3.pdf. Source: auction-proof-v3.tex.
+Computer-assisted proof draft, revision 4, December 18, 2026.
+Manuscript: ../paper/auction-proof.pdf. Source: ../paper/auction-proof.tex.
 
 Claim: under the regularity convention of Anunrojwong (concavity of the
 actual quantile revenue curve), rho* equals the isolated stationary value
@@ -20,7 +20,8 @@ rounded parameter vector. The lower bound uses a universally truthful
 auction. The upper bound also permits truthfulness in expectation.
 
 Replay all certificates (tested on Linux/x86-64, CPython 3.12.16, GCC
-14.2, python-flint 0.9.0). Unzip into a fresh directory. With Python 3.11+
+14.2, python-flint 0.9.0; replayed again on 18 Dec 2026 with CPython 3.12.3,
+GCC 13.3, python-flint 0.9.0, see logs/). Run from this directory. With Python 3.11+
 and g++ supporting C++20 and __int128:
 
     python3 -m venv .venv
@@ -36,7 +37,7 @@ No network is needed once dependencies are installed. Expect minutes,
 not milliseconds, especially for band.cpp. C++ requires IEEE binary64
 round-to-nearest and correctly rounded sqrt; use normal assertions,
 no fast-math and no contraction. Do not disable Python assertions or
-pass -DNDEBUG. For the optional LaTeX build, tectonic auction-proof-v3.tex.
+pass -DNDEBUG. For the optional LaTeX build, run tectonic auction-proof.tex in ../paper.
 
 Files and output landmarks:
   saddle_certificate.py  Arb isolated root, upper bound, local checks.
@@ -103,3 +104,10 @@ direct numerical integration, and complex-step derivatives. All 500
 comparisons passed. This numerical audit of the formula translations is
 not itself a proof over the full parameter range.
 
+Revision 4 (18 December 2026) changes attribution text only: page 1 now
+credits the upper bound to Anunrojwong [1, Prop. H.3] and states that the
+new contribution is the matching lower bound; page 11 adds reference [5]
+(Hartline's survey, which lists the problem as open); page 38 notes that the
+two-point family is the classical long-shot example. No mathematical
+statement, proof step or verifier file changed, and the pagination of all
+44 pages is unchanged, so every page reference remains valid.

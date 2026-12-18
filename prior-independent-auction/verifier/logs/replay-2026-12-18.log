@@ -1,0 +1,79 @@
+Temporary build directory: /tmp/tmp.LCLTg3SOzi
+=== saddle_certificate.py ===
+candidate (g,1/r,w,q,u,a,b,p): [[0.91354971197753552664822787680745200779028755282380803160596343 +/- 4.27e-63], [0.45516977056121245405414561126707652141998314877745960869417871 +/- 5.20e-63], [0.331177304051620329825531907726333515491334856304837234555663973 +/- 8.70e-64], [0.1160958921597848682058469910873850826875133556393202786929849712 +/- 6.62e-65], [0.739636523176521227348406732295653771680059848976208867170140825 +/- 4.90e-64], [0.843711676543134566713874284254408913119295970391583977671759747 +/- 7.74e-64], [16.3210598682021391306154780240335904679303911648746356308468073 +/- 6.13e-62], [114.12898370669447682604903653104930121299673510184937949012954 +/- 2.46e-60]]
+r: [2.19698245506731715701982854691763982745902076134585240861005271 +/- 6.39e-63]
+ratio: [0.5321364031401506829713878143904784510809006622994359866040647 +/- 3.98e-62]
+triangle quantiles: [[0.00556549174641452412707789658504070391479782395580998294201138 +/- 4.45e-63], [0.027585813274027190199339561661712153109442218404653434955622366 +/- 2.00e-64], [0.1160958921597848682058469910873850826875133556393202786929849712 +/- 6.62e-65]]
+triangle weights: [[0.00990719696430283251171654690067952683488421745274680554805013 +/- 8.51e-63], [0.0461550827573644583421123649269850436030520237446508480527471 +/- 1.34e-62], [0.94393772027833270914617108817233542956206375880260234639920276 +/- 7.41e-63]]
+mode 1 idx 0 boxes [8, 32, 33, 4, 0] time 0.14
+mode 0 idx 1 boxes [47, 6, 0, 0, 0] time 0.21
+mode 1 idx 1 boxes [32, 0, 0, 0, 0] time 0.23
+mode 0 idx 2 boxes [26, 19, 0, 0, 0] time 0.29
+mode 1 idx 2 boxes [32, 0, 0, 0, 0] time 0.31
+mode 0 idx 3 boxes [36, 153, 128, 4, 0] time 1.59
+mode 1 idx 3 boxes [25, 9, 0, 0, 0] time 1.65
+mode 2 idx 3 boxes [0, 0, 0, 0, 32] time 1.69
+tail reserve lower > 0.010; interval [0.0111 +/- 8.22e-5]
+threshold competitor gap lower > 0.003; interval [0.0038 +/- 4.83e-5]
+weighted projection reserve lower > 0.000029; interval [3.1e-5 +/- 7.11e-7]
+PASS: stationary point, local Hessians, threshold bounds and local projection inequalities.
+=== candidate_outer.py ===
+PASS on 0 1/20 leaves 1 minimum certified slack (approximately) 0.00010212673461290222
+PASS on 27/100 4/5 leaves 6 minimum certified slack (approximately) 0.0010017379018483399
+PASS on 22 middle q-intervals: F>=1/20
+=== localization.py ===
+1491
+448
+=== single_hessian.py ===
+PASS Hessian principal minor lower bounds: [18.555245530222983, 15.874563329552892, 64.17308968780559, 2.652142453025576, 0.0022677240924001965]
+=== single.cpp ===
+PASS tail: 37855 nodes, maxdepth 23
+small x cost cap: 0.0004996349950471315
+PASS single: 141147 nodes, maxdepth 66; 629 718 9856 0 155 0 0 7718 29747 0 0 6 21083 187 123 131 221 0 0 0 0 0 0 0 0 0 0 0 0 0 
+=== local2.cpp ===
+candidate W1 intervals: [0.0394891,0.0394891] [0.0397684,0.0397684]  M1 [0.0787959,0.0787959] M2 [0.0372108,0.0372108]
+PASS terminal localization: 105261 nodes; max depth 29 accepted 1509
+=== bpeak.cpp ===
+PASS smooth peaks excluded: 431973 nodes, max depth 43
+0 17139 8208 24242 69436 96962 0 0 0 0 0 0 0 0 0 0 
+=== pen.cpp ===
+x >= .27: [-0.00138992,-0.00113161]
+x 0.04 to 0.1 : 0.008  PASS 175 max depth 11
+x 0.1 to 0.15 : 0.004  PASS 292 max depth 11
+x 0.15 to 0.2 : 0.0015  PASS 401 max depth 11
+x 0.2 to 0.24 : 0.0005  PASS 464 max depth 11
+x 0.24 to 0.27 : 0.0001  PASS 511 max depth 11
+=== band.cpp ===
+completed 75 of 1024 branches: 201626 nodes, depth 32
+completed 107 of 1024 branches: 355764 nodes, depth 35
+completed 128 of 1024 branches: 356077 nodes, depth 35
+completed 256 of 1024 branches: 413639 nodes, depth 35
+completed 331 of 1024 branches: 513014 nodes, depth 35
+completed 384 of 1024 branches: 525117 nodes, depth 35
+completed 459 of 1024 branches: 707512 nodes, depth 35
+completed 512 of 1024 branches: 720017 nodes, depth 35
+completed 587 of 1024 branches: 911442 nodes, depth 35
+completed 617 of 1024 branches: 1043738 nodes, depth 35
+completed 640 of 1024 branches: 1044037 nodes, depth 35
+completed 768 of 1024 branches: 1090889 nodes, depth 35
+completed 783 of 1024 branches: 1271630 nodes, depth 35
+completed 843 of 1024 branches: 1343520 nodes, depth 35
+completed 873 of 1024 branches: 1423606 nodes, depth 35
+completed 896 of 1024 branches: 1424005 nodes, depth 35
+completed 911 of 1024 branches: 1560114 nodes, depth 35
+completed 943 of 1024 branches: 1627988 nodes, depth 35
+completed 1024 of 1024 branches: 1753193 nodes, depth 35
+PASS terminal band: 1753193 nodes; max depth 35
+0 1493 0 891 108831 4877 4697 4914 415426 320986 14482 0 0 0 0 0 0 0 0 0 
+=== Optional earlier bounds ===
+Verified lower bound: 5301/10000 = 0.5301
+Accepted boxes: 20 Minimum certified surplus / q (display only): 1.522593028179761e-05
+Least-margin interval: 63/640 133/1280
+PASS on 0 1/20 leaves 1 minimum certified slack (approximately) 0.00010539426849327259
+PASS on 1/4 4/5 leaves 6 minimum certified slack (approximately) 0.0008513400592443412
+PASS Bellman B= 1 potential upper bound (approximately) 0.16570317729299
+PASS Bellman B= 2 potential upper bound (approximately) 0.0910200453572
+PASS on the 20 middle q-intervals
+PASS: boxes 119393, leaves 59697, minimum positive units 1099 of 68719476736, max depth 26, quadrature cells 3849588, endpoint calls 2111/58
+Completed all numerical tests.
+EXIT 0

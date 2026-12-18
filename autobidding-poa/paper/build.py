@@ -37,8 +37,8 @@ for i,page in enumerate(doc.pages):
     cnv.setFont('Helvetica-Bold',8.5)
     cnv.drawRightString(width-68,37,f'{i+1:02d}    /    {len(doc.pages):02d}')
     cnv.showPage();cnv.save();stream.seek(0)
-    page.merge_page(PdfReader(stream).pages[0])
-    out.add_page(page)
+    # Attach the page to the writer before merging (required by pypdf >= 7, fine on pypdf 3-6).
+    out.add_page(page).merge_page(PdfReader(stream).pages[0])
 out.add_metadata({'/Title':'The exact price of anarchy of proportional first-price autobidding', '/Author':'Research draft', '/Subject':'Pure equilibria, undominated profiles, and optimal mechanisms'})
 with (dest/'Autobidding-PoA.pdf').open('wb') as f: out.write(f)
 

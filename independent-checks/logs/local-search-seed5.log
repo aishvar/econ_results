@@ -1,0 +1,6 @@
+run 1 m=4 eps=3.3e-04 ratio=0.532136403174648 gap=3.450e-11
+run 6 m=4 eps=1.7e-04 ratio=0.532136403169446 gap=2.930e-11
+run 10 m=4 eps=1.2e-04 ratio=0.532136403142117 gap=1.967e-12
+run 25 m=4 eps=1.7e-03 ratio=0.532136403140189 gap=3.864e-14
+run 215 m=4 eps=3.0e-04 ratio=0.532136403140164 gap=1.343e-14
+done runs 314 best gap 1.343e-14
