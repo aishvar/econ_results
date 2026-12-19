@@ -12,7 +12,7 @@ This proves the conjecture of J. Anunrojwong, *Robust Scale-Free Auctions*, [arX
 
 | File | What |
 |------|------|
-| [`paper/auction-proof.pdf`](paper/auction-proof.pdf) | Full paper, 44 pp. The main proof is in Sections 1–45. Equality and stability are in Sections 46–48. Section 49 shows the answer is 0 under an interpolated discrete-regularity convention. The addendum is on pp. 39–44. |
+| [`paper/auction-proof.pdf`](paper/auction-proof.pdf) | Full paper, 44 pp. The main proof is in Sections 1–45. Equality and stability are in Sections 46–48. Section 49 shows the answer is 0 under an interpolated discrete-regularity convention, by the Bernoulli argument of Allouah–Besbes (2020, Lemma 2). The addendum is on pp. 39–44. |
 | [`paper/addendum.pdf`](paper/addendum.pdf) | The addendum alone, *What every optimal auction must do*: rigidity of optimal allocations, real nonuniqueness of optimal auctions, and no countably additive least-favorable prior. It is cut from the same PDF by `make_addendum.py`. |
 | `paper/auction-proof.tex` | Source. `tectonic auction-proof.tex` reproduces the PDF. |
 | [`verifier/`](verifier/) | Numerical certificates (Python with python-flint, C++). See [`verifier/README.txt`](verifier/README.txt) for what each file checks and the expected output. |

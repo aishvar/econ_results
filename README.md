@@ -25,20 +25,20 @@ Research drafts in auction theory and mechanism design. Each comes with its LaTe
 - Removal of the scale-free restriction, using the log-scale argument of Hartline–Johnsen–Li.
 - A classification of the equality cases and stability.
 - Part 2, the addendum.
-- A short remark that the answer is 0 under the interpolated "discrete regularity" convention, by the classical two-point long-shot example.
+- A short remark that the answer is 0 under the interpolated "discrete regularity" convention. The argument is the Bernoulli long-shot example of Allouah–Besbes (2020, Lemma 2) for arbitrary distributions; the remark only observes that this convention admits it.
 
 **Status.** The proof combines a written analytic reduction (Sections 2–45) with numerical certificates in interval and exact arithmetic (`verifier/`). All certificates replay successfully; see the [log of 18 Dec 2026](prior-independent-auction/verifier/logs/replay-2026-12-18.log). The certificates check finite inequalities only. The analytic reduction and its translation into those inequalities still need human refereeing.
 
 ## 3. Autobidding
 
-**Setting.** Value-maximizing autobidders with a return-on-spend constraint. Each query is sold by an r-proportional first-price auction: allocation proportional to b^r, and the winner pays their bid. The benchmark is liquid welfare, and the paper uses pure equilibria. This is the model of Cai et al. ([arXiv:2609.38698](https://arxiv.org/abs/2609.38698), Sep 2026). They proved PoA ≤ 1.5 for two bidders with r = 1, and PoA ≤ 2 − 1/(4n+1) for r = 2n over undominated profiles.
+**Setting.** Value-maximizing autobidders with a return-on-spend constraint. Each query is sold by an r-proportional first-price auction: allocation proportional to b^r, and the winner pays their bid. The benchmark is liquid welfare, and the paper uses pure equilibria. This is the model of Cai et al. ([arXiv:2609.38698](https://arxiv.org/abs/2609.38698), Sep 2026). They proved PoA ≤ 1.5 for two bidders with r = 1. For undominated profiles they proved the bound 1 + 1/c for every r, where c solves (n−1)c^{r+1} + c = r (their Lemmas 5.3–5.4), and highlighted r = 2n, which gives 2 − 1/(4n+1).
 
 **New here.**
 - The exact PoA for every n and every r > 0, with matching instances.
 - The optimal exponent r = n − 1, giving PoA 2 − 1/n.
 - Existence of pure equilibria for every finite instance.
 - A lower bound of 2 − 1/n for every per-query mechanism that meets Theorem 2's hypotheses. Those include existence of a pure equilibrium on one test instance. For comparison, Liaw–Mehta–Perlroth prove (2n+4)/(n+4) for even n under different hypotheses.
-- The exact two-branch worst case for undominated profiles, which shows when the Cai et al. bound is tight.
+- The exact two-branch worst case for undominated profiles. On the first branch the Cai et al. bound 1 + 1/c is attained; the second branch, where that bound is not tight, is new.
 
 ## Reproducing
 

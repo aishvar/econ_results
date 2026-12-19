@@ -14,9 +14,9 @@ Research draft, 18 December 2026. Not peer reviewed; independent verification is
 - **Theorem 3:** an exact two-branch formula for undominated profiles (single-coordinate deviations). For three bidders the best exponent is r ≈ 8.443321 with ratio ≈ 1.871924.
 
 **Relation to prior work.**
-- Cai et al. prove PoA ≤ 1.5 for two bidders at r = 1, a matching two-bidder lower bound, and PoA ≤ 2 − 1/(4n+1) for r = 2n over undominated profiles.
+- Cai et al. prove PoA ≤ 1.5 for two bidders at r = 1 and a matching two-bidder lower bound. For undominated profiles their Lemmas 5.3–5.4 give the bound 1 + 1/c for every r, where (n−1)c^{r+1} + c = r; this is the first branch of Theorem 3. They highlight r = 2n, which gives 2 − 1/(4n+1).
 - Liaw–Mehta–Perlroth ([arXiv:2207.03630](https://arxiv.org/abs/2207.03630)) prove a lower bound of (2n+4)/(n+4) for even n under different hypotheses.
-- The general-r formula, the optimal exponent n−1, the 2 − 1/n lower bound, existence, and the second undominated branch are new in this draft.
+- The general-r formula, the optimal exponent n−1, the 2 − 1/n lower bound, existence, the sharpness of the first undominated branch, and the second undominated branch are new in this draft.
 
 ## Files
 

@@ -108,6 +108,7 @@ Revision 4 (18 December 2026) changes attribution text only: page 1 now
 credits the upper bound to Anunrojwong [1, Prop. H.3] and states that the
 new contribution is the matching lower bound; page 11 adds reference [5]
 (Hartline's survey, which lists the problem as open); page 38 notes that the
-two-point family is the classical long-shot example. No mathematical
+two-point family is the classical long-shot example and, as of 19 December
+2026, cites the Bernoulli argument of Allouah-Besbes [3, Lemma 2]. No mathematical
 statement, proof step or verifier file changed, and the pagination of all
 44 pages is unchanged, so every page reference remains valid.
